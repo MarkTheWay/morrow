@@ -295,10 +295,20 @@ test("a smoking break gets a selectable replacement", async ({ page }) => {
   await beginJournal(page);
   await page.getByLabel(/today's entry/i).fill("I smoked a cigarette after lunch.");
   await page.getByRole("button", { name: /read the day/i }).click();
-  await expect(page.locator(".habit-row__idea-text")).toContainText("fruit after your meal");
+  await expect(page.locator(".habit-row__idea-text")).toHaveCount(3);
+  await expect(page.locator(".habit-row__idea-text").first()).toContainText("fruit after your meal");
+  await page.getByRole("radio", { name: /favorite song/i }).check();
   await page.getByRole("button", { name: "Work on this: Smoking", exact: true }).click();
+  await page.getByRole("button", { name: /save this reading/i }).click();
   await page.reload();
-  await expect(page.locator(".focus-note__title")).toContainText("fruit after your meal");
+  await expect(page.locator(".focus-note__title")).toContainText("favorite song");
+  await page.getByRole("button", { name: "Let it go: Smoking" }).first().click();
+  await page.getByRole("radio", { name: "Write my own" }).check();
+  const save = page.getByRole("button", { name: "Work on this: Smoking" });
+  await expect(save).toBeDisabled();
+  await page.getByLabel("My replacement for Smoking").fill("Play guitar");
+  await save.click();
+  await expect(page.locator(".focus-note__title")).toContainText("Play guitar");
 });
 
 test("one experiment becomes a note, survives a reload and can be let go", async ({ page }) => {

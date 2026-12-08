@@ -1,3 +1,4 @@
+import { ReplacementPicker } from "../components/ReplacementPicker";
 import type { Focus, Proposal } from "../lib/types";
 
 /**
@@ -68,7 +69,7 @@ function Lane({
                     <HabitQuote proposal={proposal} />
                     {proposal.polarity === "bad" && idea ? (
                       <>
-                        <p className="habit-row__idea">
+                        {(isFocus || !canChoose) && <p className="habit-row__idea">
                           <span className="habit-row__idea-label">
                             {isFocus ? "Your chosen experiment" : "One thing you could try"}
                           </span>
@@ -78,7 +79,7 @@ function Lane({
                               ? "A small experiment you chose. Change it or let it go whenever you want."
                               : "Optional. Choose it only if it fits you."}
                           </span>
-                        </p>
+                        </p>}
                         {canChoose ? (
                           isFocus ? (
                             <button
@@ -91,19 +92,9 @@ function Lane({
                               Let it go
                             </button>
                           ) : (
-                            <button
-                              className="habit-row__work"
-                              type="button"
-                              id={`habit-work-${proposal.id}`}
-                              onClick={() => onWork?.(proposal)}
-                              aria-label={
-                                focus
-                                  ? `Replace experiment: ${proposal.label}`
-                                  : `Work on this: ${proposal.label}`
-                              }
-                            >
-                              {focus ? "Replace experiment" : "Work on this"}
-                            </button>
+                            <ReplacementPicker first={idea} label={proposal.label}
+                              buttonId={`habit-work-${proposal.id}`} action={focus ? "Replace experiment" : "Work on this"}
+                              onChoose={replacement => onWork?.({ ...proposal, replacement })} />
                           )
                         ) : null}
                       </>
@@ -177,7 +168,7 @@ export function HabitTable({
         onRelease={onRelease}
         note={
           proposals.some((proposal) => proposal.polarity === "bad" && proposal.replacement)
-            ? "One small experiment may fit this moment. It is your choice, and it makes no promise about what will happen."
+            ? "Pick an alternative or write your own. You can try one experiment at a time."
             : "No fitting experiment here. Morrow will not force one."
         }
       />

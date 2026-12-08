@@ -1,3 +1,4 @@
+import { ReplacementPicker } from "../components/ReplacementPicker";
 import { useMemo, useState } from "react";
 import { Shell } from "../components/Shell";
 import { Banner, Source } from "../components/common";
@@ -115,25 +116,18 @@ function DomainDetail({
                 </p>
                 {scenario.experiment ? (
                   <div className="scenario-card__choice">
-                    <p className="scenario-card__idea">
-                      <span>One thing you could try</span>
-                      {scenario.experiment}
-                    </p>
-                    <button
-                      className="btn btn--secondary btn--sm scenario-card__try"
-                      type="button"
-                      id={`scenario-try-${scenario.id}`}
-                      onClick={() =>
-                        focus?.habit === scenario.habit ? onRelease(scenario) : onTry(scenario)
-                      }
-                      aria-label={
-                        focus?.habit === scenario.habit
-                          ? `Let it go: ${scenario.label}`
-                          : `Try this: ${scenario.label}`
-                      }
-                    >
-                      {focus?.habit === scenario.habit ? "Let it go" : "Try this"}
-                    </button>
+                    {focus?.habit === scenario.habit ? (
+                      <>
+                        <p className="scenario-card__idea">{focus.replacement}</p>
+                        <button className="btn btn--secondary btn--sm" type="button"
+                          id={`scenario-try-${scenario.id}`} onClick={() => onRelease(scenario)}
+                          aria-label={`Let it go: ${scenario.label}`}>Let it go</button>
+                      </>
+                    ) : (
+                      <ReplacementPicker first={scenario.experiment} label={scenario.label}
+                        buttonId={`scenario-try-${scenario.id}`} action={focus ? "Replace experiment" : "Try this"}
+                        onChoose={experiment => onTry({ ...scenario, experiment })} />
+                    )}
                     <span className="scenario-card__optional">Optional. Not advice.</span>
                   </div>
                 ) : null}
