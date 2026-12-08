@@ -2480,65 +2480,58 @@ p {
   position: fixed;
   inset: 0;
   z-index: 10000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   background: #010101;
   color: var(--vana-cream);
-  transition:
-    transform 1.15s cubic-bezier(0.645, 0.045, 0.355, 1),
-    filter 1.15s cubic-bezier(0.645, 0.045, 0.355, 1),
-    opacity 1.15s cubic-bezier(0.645, 0.045, 0.355, 1);
+  transition: opacity 480ms ease, transform 480ms cubic-bezier(.65,0,.35,1);
 }
 
 .preloader--hiding {
   transform: translateY(-100%);
   opacity: 0;
-  filter: blur(36px);
 }
 
 .preloader__inner {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  color: var(--vana-cream);
   user-select: none;
 }
 
-.preloader__logo {
-  font-family: var(--font-ui);
-  font-size: clamp(2rem, 3.2vw, 2.8rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.09em;
-  text-transform: uppercase;
+.preloader__inner .morrow-logo {
+  width: min(62vw, 21rem);
 }
 
-.preloader__mark {
-  width: 7px;
-  height: 7px;
-  margin: 5px 0 0 7px;
-  border-radius: 1px;
-  background: var(--vana-orange);
-}
-
-.preloader__percent {
-  margin: -0.9em 0 0 16px;
-  color: rgba(255, 252, 246, 0.76);
-  font-family: var(--font-ui);
-  font-size: 0.625rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-}
-
-@media (max-width: 480px) {
-  .preloader__logo {
-    font-size: 2.6rem;
+@media (prefers-reduced-motion: no-preference) {
+  /* Each o has a separate exit stroke leading into the next letter. */
+  .preloader .morrow-logo path {
+    stroke-dasharray: 1 1;
+    animation: morrow-write 320ms linear both;
   }
 
-  .preloader__percent {
-    margin-left: 12px;
+  .preloader .morrow-logo g:nth-child(2) path:first-child { animation: morrow-write 160ms linear 300ms both; }
+  .preloader .morrow-logo g:nth-child(2) path:last-child { animation: morrow-write 55ms linear 450ms both; }
+  .preloader .morrow-logo g:nth-child(3) path { animation: morrow-write 130ms linear 490ms both; }
+  .preloader .morrow-logo g:nth-child(4) path { animation: morrow-write 130ms linear 610ms both; }
+  .preloader .morrow-logo g:nth-child(5) path:first-child { animation: morrow-write 160ms linear 725ms both; }
+  .preloader .morrow-logo g:nth-child(5) path:last-child { animation: morrow-write 55ms linear 875ms both; }
+  .preloader .morrow-logo g:nth-child(6) path { animation: morrow-write 235ms ease-out 915ms both; }
+
+  .preloader .morrow-logo circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: morrow-dot 220ms cubic-bezier(.2,.85,.35,1.5) 1140ms both;
   }
+}
+
+@keyframes morrow-write {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes morrow-dot {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {

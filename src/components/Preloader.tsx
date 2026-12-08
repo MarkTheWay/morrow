@@ -1,23 +1,26 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+
+import { MorrowLogo } from "./MorrowLogo";
 
 /**
  * The first paint of Morrow, in the same spirit as VANA's preloader:
- * a black field, a small wordmark, a quiet counter, then a blurred slide away.
+ * a black field, a small wordmark, then a slide away.
  * It is deliberately short; the app is local and usually ready at once.
  */
 export function Preloader() {
   const [phase, setPhase] = useState<"loading" | "hiding" | "done">("loading");
-  const percentRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
     const body = document.body;
     const previousOverflow = body.style.overflow;
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const started = performance.now();
-    const minimum = 620;
+    // Allow the signature and its dot to settle before the cover exits.
+    const minimum = reduce ? 250 : 1450;
     let frame = 0;
     let finished = false;
     let fallback = 0;
+    let exitTimer = 0;
 
     body.style.overflow = "hidden";
     body.dataset.morrowReady = "false";
@@ -26,26 +29,23 @@ export function Preloader() {
     function finish() {
       if (finished) return;
       finished = true;
-      if (percentRef.current) percentRef.current.textContent = "100%";
       setPhase("hiding");
       window.clearTimeout(fallback);
-      window.setTimeout(
+      exitTimer = window.setTimeout(
         () => {
           body.style.overflow = previousOverflow;
           body.dataset.morrowReady = "true";
           body.removeAttribute("aria-busy");
           setPhase("done");
         },
-        reduce ? 220 : 1280,
+        reduce ? 220 : 500,
       );
     }
 
     function tick() {
       const elapsed = performance.now() - started;
       const loaded = document.readyState === "complete";
-      const progress = loaded && elapsed >= minimum ? 1 : Math.min(0.94, elapsed / (minimum * 1.35));
-      if (percentRef.current) percentRef.current.textContent = `${Math.round(progress * 100)}%`;
-      if (progress >= 1) {
+      if (loaded && elapsed >= minimum) {
         finish();
         return;
       }
@@ -58,6 +58,7 @@ export function Preloader() {
 
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(exitTimer);
       window.clearTimeout(fallback);
       body.style.overflow = previousOverflow;
       body.dataset.morrowReady = "true";
@@ -75,11 +76,7 @@ export function Preloader() {
       aria-label="Loading Morrow"
     >
       <div className="preloader__inner">
-        <span className="preloader__logo">Morrow</span>
-        <span className="preloader__mark" aria-hidden="true" />
-        <span className="preloader__percent" ref={percentRef} aria-hidden="true">
-          0%
-        </span>
+        <MorrowLogo />
       </div>
     </div>
   );
