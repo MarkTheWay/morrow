@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Welcome · Morrow mockup</title>
+  <script>try{var t=localStorage.getItem("morrow-mockup-theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}catch(e){}</script>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="welcome">
+    <section class="welcome__panel">
+      <header class="welcome__top">
+        <a class="brand" href="../index.html" aria-label="Morrow design home">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Morrow</span>
+        </a>
+        <a class="welcome__top-link" href="time.html">Look at a sample future</a>
+      </header>
+
+      <div class="welcome__body">
+        <span class="eyebrow welcome__eyebrow">A private journal with a time axis</span>
+        <h1 class="welcome__title">
+          <span>Write a few</span>
+          <span>honest lines.</span>
+          <span>See what they</span>
+          <span>add up to.</span>
+        </h1>
+        <p class="welcome__lede">Morrow finds the habits inside your own words, shows you the sentence each one came from, and holds the future as arithmetic &mdash; not a verdict.</p>
+        <div class="welcome__actions">
+          <a class="btn btn--primary" href="today.html">Begin a journal</a>
+          <a class="btn btn--secondary" href="time.html">Look at a sample future</a>
+        </div>
+        <p class="welcome__terms">7 days free &middot; no card &middot; stored only in this browser</p>
+      </div>
+
+      <footer class="welcome__foot">
+        <span>Private by default. Not medical care.</span>
+        <span>No account &middot; no server &middot; no analytics</span>
+      </footer>
+    </section>
+
+    <aside class="welcome__photo" aria-label="Layered mountain ridges fading into a pale dawn sky">
+      <img src="morrow-horizon.jpg" alt="Layered mountain ridges fading into a pale dawn sky">
+      <span class="welcome__photo-label">Morrow &middot; Almanac No. 1</span>
+      <span class="welcome__horizon" aria-hidden="true"></span>
+      <div class="welcome__slip">
+        <div class="welcome__slip-label">A line from yesterday</div>
+        <p class="welcome__slip-quote">&ldquo;I <mark>walked to the market</mark> after lunch, then <mark>read for twenty minutes</mark> before bed.&rdquo;</p>
+        <div class="welcome__slip-meta">
+          <span class="chip chip--moss">2 habits</span>
+          <span>2 sources &middot; 20 min each</span>
+        </div>
+      </div>
+      <div class="welcome__photo-caption">
+        <span>Photograph &middot; Unsplash</span>
+        <span>One day is a lens, not a verdict</span>
+      </div>
+    </aside>
+  </main>
+
+  <section class="state-board" aria-label="Other states for this screen">
+    <div class="state-board__head">
+      <h2 class="state-board__title">Other states</h2>
+      <p class="state-board__note">The first screen is the whole welcome. These pieces show the start sheet and the sample mode without repeating the hero.</p>
+    </div>
+    <div class="state-grid">
+      <div class="state-piece">
+  <div class="state-piece__label">Start sheet</div>
+  <h3>Start your journal.</h3>
+        <p>No account. No card for seven days. The trial starts when you finish this sheet.</p>
+        <div class="stack" style="margin-top:16px">
+          <label class="field"><span class="field__label">Name, if you want one</span><input class="input" value="Mara"></label>
+          <label class="field"><span class="field__label">Birth year, optional</span><input class="input" value="1972" inputmode="numeric"><span class="field__help">Used only to stop the future at 60. Year precision.</span></label>
+          <label class="check-row"><input type="checkbox" checked><span>I understand Morrow is not medical care and this browser store is not encrypted.</span></label>
+          <button class="btn btn--primary" type="button">Start my 7 days</button>
+        </div>
+</div>
+      <div class="state-piece">
+  <div class="state-piece__label">Sample mode</div>
+  <div class="banner"><div class="banner__content"><span class="banner__title">You are looking at sample days.</span><span class="banner__body">This is not your journal. Sample data stays separate and never starts the trial.</span></div></div>
+        <p style="margin-top:14px">A sample future is a way to see the whole shape before writing.</p>
+        <a class="btn btn--secondary" href="time.html">Open the sample future</a>
+</div>
+      <div class="state-piece state-piece--wide state-piece--full">
+  <div class="state-piece__label">Privacy disclosure</div>
+  <h3>Before you write.</h3>
+        <p>Entries live in this browser, unencrypted. No server, no account, no analytics. Anyone with access to this device or its browser extensions may be able to read them. Export or delete everything from Settings.</p>
+        <p style="margin-top:10px">The AI reader is off by default. If you turn it on, the entry you read is sent to the provider you configure, under their retention policy. Local-only entries are never sent.</p>
+</div>
+    </div>
+  </section>
+
+  <div class="mockup-bar" role="group" aria-label="Mockup controls">
+    <a class="mockup-bar__link" href="../index.html">All screens</a>
+    <button class="mockup-bar__button" type="button" data-theme-toggle>Dark</button>
+  </div>
+  <script src="mockup.js"></script>
+</body>
+</html>

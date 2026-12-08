@@ -1,0 +1,3 @@
+# Morrow is a private journal. Nothing here is meant for search engines.
+User-agent: *
+Disallow: /

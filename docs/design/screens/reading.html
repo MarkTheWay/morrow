@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Check what I found · Morrow mockup</title>
+  <script>try{var t=localStorage.getItem("morrow-mockup-theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}catch(e){}</script>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="rail">
+  <a class="brand" href="today.html" aria-label="Morrow, today">
+    <span class="brand__mark" aria-hidden="true"></span>
+    <span class="brand__name">Morrow</span>
+  </a>
+  <nav class="rail__nav" aria-label="Main">
+    <a class="nav-link" href="today.html" aria-current="page"><span class="nav-link__dot" aria-hidden="true"></span>Today</a>
+    <a class="nav-link" href="time.html" ><span class="nav-link__dot" aria-hidden="true"></span>Time</a>
+    <a class="nav-link" href="calendar.html" ><span class="nav-link__dot" aria-hidden="true"></span>Calendar</a>
+    <a class="nav-link" href="settings.html" ><span class="nav-link__dot" aria-hidden="true"></span>Settings</a>
+  </nav>
+  <div class="rail__foot">
+    <p class="rail__note">Stored in this browser.<br>Not encrypted at rest.</p>
+    <a class="link link--quiet" href="settings.html#privacy">Privacy</a>
+  </div>
+</aside>
+    <main class="main" id="main">
+      <div class="topbar">
+        <a class="brand brand--small topbar__brand" href="today.html" aria-label="Morrow, today">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Morrow</span>
+        </a>
+        <span class="topbar__crumbs">Today &middot; Check what I found</span>
+        <div class="topbar__actions"><span class="chip topbar__hide-sm">On-device reader</span><a class="link link--quiet" href="today.html">Back to writing</a></div>
+      </div>
+      <div class="page page--wide">
+  <div class="page-header__row">
+    <div>
+      <span class="eyebrow">Thursday, 3 December &middot; One reading</span>
+      <h1 class="page-title" style="margin-top:12px">Check what I found.</h1>
+      <p class="lede" style="margin-top:14px">Two questions, then your call. Morrow will not save a habit you have not confirmed.</p>
+    </div>
+  </div>
+
+  <div class="reading-grid">
+    <section class="reading-entry" aria-label="Your entry with found phrases highlighted">
+      <div class="reading-entry__text">
+        I <span class="quote-highlight">walked to the market</span> after lunch, then <span class="quote-highlight">read for twenty minutes</span> before bed. I <span class="quote-highlight">didn't drink</span>. Slept badly, <span class="quote-highlight">woke up early</span> anyway.
+      </div>
+      <div class="reading-status" style="margin-top:26px">4 proposals &middot; 2 questions &middot; 3 confirmed</div>
+      <div class="reading-status" style="margin-top:6px">Nothing in this entry left the browser.</div>
+    </section>
+
+    <aside class="reading-panel" aria-label="Questions and proposals">
+      <div class="reading-panel__head">
+        <div class="reading-panel__head-copy">
+          <span class="reading-panel__count">Two questions</span>
+          <h2 class="reading-panel__title">Only what is missing.</h2>
+        </div>
+        <span class="chip chip--moss">AI reader off</span>
+      </div>
+
+      <div class="question">
+        <span class="question__label">Question 1 of 2</span>
+        <p class="question__text">Did the walk happen today, or were you describing a usual pattern?</p>
+        <div class="question__options">
+          <label class="option"><input type="radio" name="q1" checked><span>Today</span></label>
+          <label class="option"><input type="radio" name="q1"><span>A usual pattern</span></label>
+          <label class="option"><input type="radio" name="q1"><span>Not sure</span></label>
+        </div>
+      </div>
+
+      <div class="question">
+        <span class="question__label">Question 2 of 2</span>
+        <p class="question__text">About how long was the walk?</p>
+        <div class="question__options">
+          <label class="option"><input type="radio" name="q2"><span>10 min</span></label>
+          <label class="option"><input type="radio" name="q2" checked><span>20 min</span></label>
+          <label class="option"><input type="radio" name="q2"><span>30 min</span></label>
+          <label class="option"><input type="radio" name="q2"><span>45 min</span></label>
+        </div>
+      </div>
+
+      <div class="proposal">
+        <div class="proposal__head">
+          <span class="proposal__habit">Walk</span>
+          <span class="chip chip--solid">Confirmed</span>
+        </div>
+        <p class="proposal__quote">&ldquo;I <mark>walked to the market</mark> after lunch&hellip;&rdquo;</p>
+        <div class="proposal__meta">
+          <span class="chip">Today</span>
+          <span class="chip">20 min</span>
+          <span class="confidence confidence--strong"><span class="confidence__dot"></span> Clear</span>
+        </div>
+        <div class="proposal__actions">
+          <button class="btn btn--secondary btn--sm" type="button">Edit</button>
+          <button class="btn btn--ghost btn--sm" type="button">Reject</button>
+        </div>
+      </div>
+
+      <div class="proposal">
+        <div class="proposal__head">
+          <span class="proposal__habit">Read</span>
+          <span class="chip chip--solid">Confirmed</span>
+        </div>
+        <p class="proposal__quote">&ldquo;&hellip;then <mark>read for twenty minutes</mark> before bed.&rdquo;</p>
+        <div class="proposal__meta">
+          <span class="chip">Today</span>
+          <span class="chip">20 min</span>
+          <span class="confidence confidence--strong"><span class="confidence__dot"></span> Clear</span>
+        </div>
+        <div class="proposal__actions">
+          <button class="btn btn--secondary btn--sm" type="button">Edit</button>
+          <button class="btn btn--ghost btn--sm" type="button">Reject</button>
+        </div>
+      </div>
+
+      <div class="proposal">
+        <div class="proposal__head">
+          <span class="proposal__habit">Alcohol</span>
+          <span class="chip chip--solid">Confirmed</span>
+        </div>
+        <p class="proposal__quote">&ldquo;I <mark>didn't drink</mark>.&rdquo;</p>
+        <div class="proposal__meta">
+          <span class="chip">Today</span>
+          <span class="chip">Explicit no</span>
+          <span class="confidence confidence--strong"><span class="confidence__dot"></span> Clear</span>
+        </div>
+        <div class="proposal__actions">
+          <button class="btn btn--secondary btn--sm" type="button">Edit</button>
+          <button class="btn btn--ghost btn--sm" type="button">Reject</button>
+        </div>
+      </div>
+
+      <div class="proposal">
+        <div class="proposal__head">
+          <span class="proposal__habit">Wake early</span>
+          <span class="chip">Pending</span>
+        </div>
+        <p class="proposal__quote">&ldquo;&hellip;<mark>woke up early</mark> anyway.&rdquo;</p>
+        <div class="proposal__meta">
+          <span class="chip">Today</span>
+          <span class="chip">No amount</span>
+          <span class="confidence confidence--steady"><span class="confidence__dot"></span> Likely</span>
+        </div>
+        <div class="proposal__actions">
+          <button class="btn btn--primary btn--sm" type="button">Accept</button>
+          <button class="btn btn--secondary btn--sm" type="button">Edit</button>
+          <button class="btn btn--ghost btn--sm" type="button">Reject</button>
+        </div>
+      </div>
+
+      <div class="reading-foot">
+        <a class="btn btn--secondary" href="today.html">Save writing only</a>
+        <a class="btn btn--primary" href="time.html">Save 3 confirmed habits</a>
+      </div>
+      <p class="reading-status">Questions left: 0 &middot; 1 proposal still open</p>
+    </aside>
+  </div>
+</div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Main, phone">
+  <a href="today.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 16.5h14M5 16.5V9l5-4.5L15 9v7.5M8 16.5v-4h4v4"/></svg><span>Today</span></a>
+  <a href="time.html" ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2.5 10h15M10 5.5V14M15 7.5l2.5 2.5L15 12.5"/></svg><span>Time</span></a>
+  <a href="calendar.html" ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="0.5"/><path d="M3 8h14M6.5 3v3M13.5 3v3"/></svg><span>Calendar</span></a>
+  <a href="settings.html" ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/><circle cx="7" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="13" cy="10" r="1.5" fill="currentColor" stroke="none"/><circle cx="8" cy="14" r="1.5" fill="currentColor" stroke="none"/></svg><span>Settings</span></a>
+</nav>
+  <section class="state-board" aria-label="Other states for this screen">
+    <div class="state-board__head">
+      <h2 class="state-board__title">Other states</h2>
+      <p class="state-board__note">The main screen is above. These pieces show only what changes in each state; the frame is already on screen.</p>
+    </div>
+    <div class="state-grid"><div class="state-piece state-piece--wide">
+  <div class="state-piece__label">Reading the entry</div>
+  <div class="reading-progress">
+        <div class="reading-progress__track" aria-hidden="true"></div>
+        <p class="reading-progress__copy">Reading on this device. Nothing has left the browser. This usually takes a moment.</p>
+      </div>
+      <div class="reading-status" style="margin-top:12px">Looking for habits and the exact sentence behind each one.</div>
+</div><div class="state-piece state-piece--wide">
+  <div class="state-piece__label">No habits found</div>
+  <h3>Nothing to count today.</h3>
+      <p>That is allowed. The writing still counts as a written day, and you can add a habit from one of today's sentences.</p>
+      <div class="cluster" style="margin-top:14px"><button class="btn btn--primary" type="button">Save writing only</button><button class="btn btn--secondary" type="button">Add a habit</button></div>
+</div><div class="state-piece">
+  <div class="state-piece__label">AI reader unavailable</div>
+  <div class="banner banner--clay"><div class="banner__content"><span class="banner__title">The AI reader could not be reached.</span><span class="banner__body">The provider may block browser requests (CORS), the key may be invalid, or the request timed out. Nothing was lost. The on-device reading is ready.</span></div></div>
+      <div class="cluster" style="margin-top:12px"><button class="btn btn--primary" type="button">Use the on-device reading</button><a class="link link--moss" href="settings.html#ai">Check AI settings</a></div>
+</div><div class="state-piece">
+  <div class="state-piece__label">Local only</div>
+  <div class="banner"><div class="banner__content"><span class="banner__title">This entry is kept local only.</span><span class="banner__body">The AI reader did not see it. The on-device reader still found the habits. Turning the switch off later cannot recall text already sent.</span></div></div>
+</div><div class="state-piece state-piece--wide">
+  <div class="state-piece__label">Long entry</div>
+  <h3>6,000 characters is the AI reader's limit.</h3>
+      <p>The on-device reader will read the whole entry. If the AI reader is on, it will read the first 6,000 characters and say so before sending. Nothing is silently truncated.</p>
+      <button class="btn btn--secondary" type="button">Read with the on-device reader</button>
+</div></div>
+  </section>
+  <div class="mockup-bar" role="group" aria-label="Mockup controls">
+    <a class="mockup-bar__link" href="../index.html">All screens</a>
+    <button class="mockup-bar__button" type="button" data-theme-toggle>Dark</button>
+  </div>
+  <script src="mockup.js"></script>
+</body>
+</html>

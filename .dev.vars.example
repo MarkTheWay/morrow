@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npm run cf:dev`. Never commit .dev.vars.
+# In production these live in Cloudflare: `npm run cf:secret`.
+NUMES_API_KEY=
+NUMES_MODEL=deepseek/deepseek-v4.1-flash:free

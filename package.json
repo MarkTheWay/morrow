@@ -1,0 +1,47 @@
+{
+  "name": "morrow",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "oxlint src tests scripts worker",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "secret": "node scripts/secret-scan.mjs",
+    "audit": "npm audit --audit-level=high",
+    "check": "npm run lint && tsc -b && vitest run && npm run e2e && npm run secret && npm run audit && npm run build && npm run cf:check",
+    "cf:dev": "npm run build && wrangler dev",
+    "cf:deploy": "npm run build && wrangler deploy",
+    "cf:check": "wrangler deploy --dry-run --outdir .wrangler/tmp",
+    "cf:secret": "wrangler secret put NUMES_API_KEY",
+    "cf:tail": "wrangler tail"
+  },
+  "dependencies": {
+    "@fontsource/archivo": "^5.2.5",
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/spectral": "^5.2.5",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@testing-library/jest-dom": "^6.6.4",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.0",
+    "jsdom": "^26.1.0",
+    "oxlint": "^1.96.0",
+    "playwright-core": "^1.65.2",
+    "typescript": "^5.8.3",
+    "vite": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  }
+}

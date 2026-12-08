@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Plans · Morrow mockup</title>
+  <script>try{var t=localStorage.getItem("morrow-mockup-theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}catch(e){}</script>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="safety-topbar">
+    <a class="brand brand--small" href="today.html"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Morrow</span></a>
+    <a class="link link--quiet" href="today.html">Back to today</a>
+  </div>
+  <main id="main" class="plans-page">
+    <div class="plans-head">
+      <div class="plans-head__meta">
+        <span class="eyebrow">Plans</span>
+        <span class="chip chip--sun">Trial &middot; 5 days left</span>
+      </div>
+      <h1 style="margin-top:14px">The journal stays yours.</h1>
+      <p>Writing, your calendar, Now, history and export stay free. The future horizons, trade previews and seven-day tests are the paid part. No card was needed to start, and no card is needed to keep writing.</p>
+    </div>
+
+    <div class="plan-grid">
+      <section class="plan" aria-labelledby="monthly-plan">
+        <div class="plan__name" id="monthly-plan"><span>Monthly</span><span class="mono faint">Flexible</span></div>
+        <div class="plan__price">$6.99 <small>/ month</small></div>
+        <p class="plan__terms">Billed monthly in the real product. This build uses a demo checkout; no payment is taken.</p>
+        <ul class="plan__features">
+          <li>All six future horizons</li>
+          <li>One-habit trade previews</li>
+          <li>Seven-day tests</li>
+          <li>Everything in the free journal</li>
+        </ul>
+        <button class="btn btn--secondary" type="button">Choose monthly</button>
+      </section>
+
+      <section class="plan plan--annual" aria-labelledby="annual-plan">
+        <div class="plan__name" id="annual-plan"><span>Annual</span><span class="chip chip--moss">Save $34.88</span></div>
+        <div class="plan__price">$49 <small>/ year</small></div>
+        <p class="plan__terms">One payment for a year. In the real product this renews yearly until cancelled. This build is a demo.</p>
+        <ul class="plan__features">
+          <li>All six future horizons</li>
+          <li>One-habit trade previews</li>
+          <li>Seven-day tests</li>
+          <li>Everything in the free journal</li>
+        </ul>
+        <button class="btn btn--primary" type="button">Choose annual</button>
+      </section>
+    </div>
+
+    <div class="demo-note"><span class="status-dot" style="color:var(--sun);margin-top:5px"></span><span><strong>Demo checkout.</strong> This build does not take a card, charge money, or contact a payment provider. Choosing a plan turns on a demo subscription so the access rules can be tried. The real product will use a payment provider with test mode before launch.</span></div>
+
+    <div class="plans-foot">
+      <p>5 days left in the trial. No card. After it ends, your history stays readable and exportable.</p>
+      <a class="link link--quiet" href="today.html">Keep writing for free</a>
+    </div>
+  </main>
+  <section class="state-board" aria-label="Other states for this screen">
+    <div class="state-board__head">
+      <h2 class="state-board__title">Other states</h2>
+      <p class="state-board__note">The main screen is above. These pieces show only what changes in each state.</p>
+    </div>
+    <div class="state-grid"><div class="state-piece state-piece--wide">
+  <div class="state-piece__label">Trial active</div>
+  <div class="banner"><div class="banner__content"><span class="banner__title">5 days left in the trial.</span><span class="banner__body">No card. Every future horizon and trade preview is open. The trial started when you finished the start sheet.</span></div></div>
+</div><div class="state-piece state-piece--wide">
+  <div class="state-piece__label">First-future grace</div>
+  <div class="banner banner--quiet"><div class="banner__content"><span class="banner__title">The trial ended before the evidence arrived.</span><span class="banner__body">Your first future stays open until you confirm one, or 30 days after sign-up. Confirming it starts a one-time 7-day first-future week.</span></div></div>
+</div><div class="state-piece">
+  <div class="state-piece__label">Demo subscription active</div>
+  <h3>Annual demo plan.</h3>
+      <p>Full access is on. No money was taken. You can cancel the demo in Settings and the future will lock at the next check, while the journal and export stay free.</p>
+      <div class="cluster" style="margin-top:12px"><span class="chip chip--moss">Active</span><button class="btn btn--secondary" type="button">Cancel demo</button></div>
+</div><div class="state-piece">
+  <div class="state-piece__label">Demo checkout confirmation</div>
+  <h3>Activate the annual demo?</h3>
+      <p>No card. No payment. This only switches the access rule so the full future is visible in this browser.</p>
+      <div class="cluster" style="margin-top:12px"><button class="btn btn--primary" type="button">Activate demo plan</button><button class="btn btn--ghost" type="button">Not now</button></div>
+</div></div>
+  </section>
+  <div class="mockup-bar" role="group" aria-label="Mockup controls">
+    <a class="mockup-bar__link" href="../index.html">All screens</a>
+    <button class="mockup-bar__button" type="button" data-theme-toggle>Dark</button>
+  </div>
+  <script src="mockup.js"></script>
+</body>
+</html>

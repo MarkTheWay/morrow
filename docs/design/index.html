@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Morrow · Design mockups</title>
+  <script>try{var t=localStorage.getItem("morrow-mockup-theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}catch(e){}</script>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+  <main class="index-page" id="main">
+    <header class="index-head">
+      <span class="eyebrow">Design mockups &middot; 3 December 2026</span>
+      <h1>Morrow, before it is built.</h1>
+      <p>The quiet almanac direction: cool paper, deep ink-green, a thin horizon line, and one real photograph. Spectral for the writing, Archivo for the interface, IBM Plex Mono for dates and numbers. Every screen below is a real static mockup using the shared design system. Open one, use the theme switch in the corner, and look at the states under each screen.</p>
+      <div class="index-meta"><span>8 screens</span><span>Light + dark</span><span>390 / 768 / 1440</span><span>No UI kit</span></div>
+    </header>
+
+    <div class="index-grid">
+      <a class="index-card" href="screens/welcome.html"><span class="index-card__num">01</span><span class="index-card__name">Welcome</span><span class="index-card__desc">The promise, the photograph, the start sheet. The primary action is one decision: begin, or look at a sample future.</span><span class="index-card__states">States: start sheet, sample mode, privacy disclosure</span></a>
+      <a class="index-card" href="screens/today.html"><span class="index-card__num">02</span><span class="index-card__name">Today</span><span class="index-card__desc">The writing surface leads. A 21-day strip and trial status sit quietly beside it. The local-only switch is at the point of writing.</span><span class="index-card__states">States: existing entry, future paused, storage full, draft restored</span></a>
+      <a class="index-card" href="screens/reading.html"><span class="index-card__num">03</span><span class="index-card__name">Check what I found</span><span class="index-card__desc">The entry with exact phrases highlighted, two questions at most, and every proposal decided before saving.</span><span class="index-card__states">States: no habits, AI unavailable, local only, long entry</span></a>
+      <a class="index-card" href="screens/time.html"><span class="index-card__num">04</span><span class="index-card__name">Time</span><span class="index-card__desc">The signature horizon. Now is evidence with sources; Future is arithmetic with ranges and a one-habit trade preview. This mockup shows 1 year and the age-60 cap.</span><span class="index-card__states">States: not enough evidence, Now, age 60 reached, no birth year, trial ended</span></a>
+      <a class="index-card" href="screens/calendar.html"><span class="index-card__num">05</span><span class="index-card__name">Calendar</span><span class="index-card__desc">Written days, gaps and safety-saved days. A gap reads as silence, not failure. No streaks and no red marks.</span><span class="index-card__states">States: written day, safety-saved day, no entries, long entry</span></a>
+      <a class="index-card" href="screens/settings.html"><span class="index-card__num">06</span><span class="index-card__name">Settings</span><span class="index-card__desc">The AI reader with the key masked, unencrypted-storage copy, export, delete, plan and theme. The key never appears in an export.</span><span class="index-card__states">States: AI off, AI failure, delete confirmation, export ready</span></a>
+      <a class="index-card" href="screens/safety.html"><span class="index-card__num">07</span><span class="index-card__name">Safety</span><span class="index-card__desc">The calmest screen: no alarm colour, real numbers, a way to save the day without analysis, and an explicit resume.</span><span class="index-card__states">States: ambiguous distress, resume, another country, saved without analysis</span></a>
+      <a class="index-card" href="screens/plans.html"><span class="index-card__num">08</span><span class="index-card__name">Plans</span><span class="index-card__desc">A paywall without a trap: the free journal is named first, the prices are arithmetic, and the demo checkout says exactly what it is.</span><span class="index-card__states">States: trial active, first-future grace, demo active, checkout</span></a>
+    </div>
+
+    <div class="index-values">
+      <div class="index-value"><strong>Spectral</strong><span>Display, journal, numbers</span></div>
+      <div class="index-value"><strong>Archivo</strong><span>Interface and body</span></div>
+      <div class="index-value"><strong>IBM Plex Mono</strong><span>Dates, units, sources</span></div>
+      <div class="index-value"><strong>#2C493A</strong><span>Deep ink-green, the one accent</span></div>
+    </div>
+  </main>
+  <div class="mockup-bar" role="group" aria-label="Mockup controls">
+    <a class="mockup-bar__link" href="screens/welcome.html">Open welcome</a>
+    <button class="mockup-bar__button" type="button" data-theme-toggle>Dark</button>
+  </div>
+  <script src="mockup.js"></script>
+</body>
+</html>

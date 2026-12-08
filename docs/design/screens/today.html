@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Today · Morrow mockup</title>
+  <script>try{var t=localStorage.getItem("morrow-mockup-theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}catch(e){}</script>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="rail">
+  <a class="brand" href="today.html" aria-label="Morrow, today">
+    <span class="brand__mark" aria-hidden="true"></span>
+    <span class="brand__name">Morrow</span>
+  </a>
+  <nav class="rail__nav" aria-label="Main">
+    <a class="nav-link" href="today.html" aria-current="page"><span class="nav-link__dot" aria-hidden="true"></span>Today</a>
+    <a class="nav-link" href="time.html" ><span class="nav-link__dot" aria-hidden="true"></span>Time</a>
+    <a class="nav-link" href="calendar.html" ><span class="nav-link__dot" aria-hidden="true"></span>Calendar</a>
+    <a class="nav-link" href="settings.html" ><span class="nav-link__dot" aria-hidden="true"></span>Settings</a>
+  </nav>
+  <div class="rail__foot">
+    <p class="rail__note">Stored in this browser.<br>Not encrypted at rest.</p>
+    <a class="link link--quiet" href="settings.html#privacy">Privacy</a>
+  </div>
+</aside>
+    <main class="main" id="main">
+      <div class="topbar">
+        <a class="brand brand--small topbar__brand" href="today.html" aria-label="Morrow, today">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Morrow</span>
+        </a>
+        <span class="topbar__crumbs">Today</span>
+        <div class="topbar__actions"><span class="chip chip--sun">Trial &middot; 5 days left</span><a class="btn btn--secondary btn--sm" href="plans.html">Plans</a></div>
+      </div>
+      <div class="page">
+  <div class="page-header__row today-head">
+    <div>
+      <span class="eyebrow">Day 12 of the last 21</span>
+      <h1 class="page-title">Today, in your own words.</h1>
+      <p class="lede">A few honest lines are enough. Morrow will show you what it found and wait for your call.</p>
+    </div>
+  </div>
+
+  <div class="today-layout">
+    <section class="journal" aria-label="Today's journal entry">
+      <div class="journal__head">
+        <span class="journal__date">Thursday, 3 December 2026</span>
+        <span class="chip">Draft saved 14:06</span>
+      </div>
+
+      <div class="journal__sheet">
+        <div class="journal__prompt">No prompt to perform for</div>
+        <textarea class="journal__input" aria-label="Today's entry" spellcheck="false">I walked to the market after lunch, then read for twenty minutes before bed. I didn't drink. Slept badly, woke up early anyway.</textarea>
+        <div class="journal__foot">
+          <label class="local-toggle">
+            <span class="switch"><input type="checkbox" aria-label="Keep this entry local only"><span class="switch__track"></span></span>
+            <span class="local-toggle__copy"><strong>Keep this entry local only</strong><span>Away from the AI reader. Morrow's on-device reader still works.</span></span>
+          </label>
+          <span class="journal__count">38 words &middot; 172 characters</span>
+        </div>
+      </div>
+
+      <div class="journal__actions">
+        <a class="btn btn--secondary" href="reading.html">Save writing only</a>
+        <a class="btn btn--primary" href="reading.html">Find the habits</a>
+      </div>
+    </section>
+
+    <aside class="today-aside" aria-label="Context for today">
+      <div class="aside-card">
+        <span class="aside-card__title">The last three weeks</span>
+        <div class="mini-strip" aria-hidden="true">
+          <span class="mini-tick mini-tick--written"></span><span class="mini-tick mini-tick--written"></span><span class="mini-tick "></span><span class="mini-tick mini-tick--written"></span><span class="mini-tick mini-tick--written"></span><span class="mini-tick "></span><span class="mini-tick mini-tick--written"></span><span class="mini-tick "></span><span class="mini-tick mini-tick--written"></span><span class="mini-tick mini-tick--written"></span><span class="mini-tick "></span><span class="mini-tick mini-tick--written"></span><span class="mini-tick mini-tick--written"></span><span class="mini-tick "></span><span class="mini-tick mini-tick--written"></span><span class="mini-tick mini-tick--written"></span><span class="mini-tick "></span><span class="mini-tick mini-tick--written"></span><span class="mini-tick mini-tick--written"></span><span class="mini-tick "></span><span class="mini-tick mini-tick--written"></span>
+        </div>
+        <div class="mini-strip__caption"><span>21 days ago</span><span>today</span></div>
+        <p class="aside-card__body">12 days written. 9 days of silence. Silence is not a zero.</p>
+        <a class="link link--moss" href="time.html">See what the days add up to</a>
+      </div>
+
+      <div class="aside-card">
+        <span class="aside-card__title">A test is running</span>
+        <p class="aside-card__body">Walk &middot; 5 days a week. Day 3 of 7. One written day with the habit so far.</p>
+        <a class="link link--moss" href="time.html">Open the test</a>
+      </div>
+
+    </aside>
+  </div>
+</div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Main, phone">
+  <a href="today.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 16.5h14M5 16.5V9l5-4.5L15 9v7.5M8 16.5v-4h4v4"/></svg><span>Today</span></a>
+  <a href="time.html" ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2.5 10h15M10 5.5V14M15 7.5l2.5 2.5L15 12.5"/></svg><span>Time</span></a>
+  <a href="calendar.html" ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="0.5"/><path d="M3 8h14M6.5 3v3M13.5 3v3"/></svg><span>Calendar</span></a>
+  <a href="settings.html" ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/><circle cx="7" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="13" cy="10" r="1.5" fill="currentColor" stroke="none"/><circle cx="8" cy="14" r="1.5" fill="currentColor" stroke="none"/></svg><span>Settings</span></a>
+</nav>
+  <section class="state-board" aria-label="Other states for this screen">
+    <div class="state-board__head">
+      <h2 class="state-board__title">Other states</h2>
+      <p class="state-board__note">The main screen is above. These pieces show only what changes in each state; the frame is already on screen.</p>
+    </div>
+    <div class="state-grid"><div class="state-piece state-piece--wide">
+  <div class="state-piece__label">Existing entry, confirmed</div>
+  <div class="banner"><div class="banner__content"><span class="banner__title">Today's habits are confirmed.</span><span class="banner__body">Walk 20 min, read 20 min, no alcohol, woke early. Editing the text will void these and ask for a new reading.</span></div></div>
+      <p style="margin-top:12px">The day is saved. The numbers on Now and Future already include it.</p>
+</div><div class="state-piece">
+  <div class="state-piece__label">Future paused</div>
+  <div class="banner banner--clay"><div class="banner__content"><span class="banner__title">The future is paused.</span><span class="banner__body">You can keep writing. The future will wait until you choose to resume it.</span></div></div>
+      <a class="btn btn--secondary" href="safety.html">Open support</a>
+</div><div class="state-piece">
+  <div class="state-piece__label">Storage is full</div>
+  <div class="banner banner--clay"><div class="banner__content"><span class="banner__title">This browser could not save the entry.</span><span class="banner__body">Your draft is still in the text box. Export a copy now, then make room in this browser.</span></div></div>
+      <button class="btn btn--primary" type="button">Export everything</button>
+</div><div class="state-piece state-piece--wide">
+  <div class="state-piece__label">Draft restored</div>
+  <div class="banner banner--quiet"><div class="banner__content"><span class="banner__title">An unsaved draft was restored.</span><span class="banner__body">It was written at 23:58 yesterday. The day key stays on the day you started writing.</span></div></div>
+</div></div>
+  </section>
+  <div class="mockup-bar" role="group" aria-label="Mockup controls">
+    <a class="mockup-bar__link" href="../index.html">All screens</a>
+    <button class="mockup-bar__button" type="button" data-theme-toggle>Dark</button>
+  </div>
+  <script src="mockup.js"></script>
+</body>
+</html>

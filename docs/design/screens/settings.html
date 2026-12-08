@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Settings · Morrow mockup</title>
+  <script>try{var t=localStorage.getItem("morrow-mockup-theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}catch(e){}</script>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="rail">
+  <a class="brand" href="today.html" aria-label="Morrow, today">
+    <span class="brand__mark" aria-hidden="true"></span>
+    <span class="brand__name">Morrow</span>
+  </a>
+  <nav class="rail__nav" aria-label="Main">
+    <a class="nav-link" href="today.html" ><span class="nav-link__dot" aria-hidden="true"></span>Today</a>
+    <a class="nav-link" href="time.html" ><span class="nav-link__dot" aria-hidden="true"></span>Time</a>
+    <a class="nav-link" href="calendar.html" ><span class="nav-link__dot" aria-hidden="true"></span>Calendar</a>
+    <a class="nav-link" href="settings.html" aria-current="page"><span class="nav-link__dot" aria-hidden="true"></span>Settings</a>
+  </nav>
+  <div class="rail__foot">
+    <p class="rail__note">Stored in this browser.<br>Not encrypted at rest.</p>
+    <a class="link link--quiet" href="settings.html#privacy">Privacy</a>
+  </div>
+</aside>
+    <main class="main" id="main">
+      <div class="topbar">
+        <a class="brand brand--small topbar__brand" href="today.html" aria-label="Morrow, today">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Morrow</span>
+        </a>
+        <span class="topbar__crumbs">Settings &middot; You, the reader, privacy</span>
+        <div class="topbar__actions"><a class="link link--quiet" href="today.html">Back to today</a></div>
+      </div>
+      <div class="page page--wide">
+  <div class="page-header">
+    <span class="eyebrow">What Morrow keeps</span>
+    <h1 class="page-title" style="margin-top:12px">Settings.</h1>
+    <p class="lede" style="margin-top:14px">What stays in this browser, what can leave it, and how to take it with you.</p>
+  </div>
+
+  <div class="settings-layout">
+    <nav class="settings-nav" aria-label="Settings sections">
+      <a href="#you" aria-current="true">You</a>
+      <a href="#ai">AI reader</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#plan">Plan</a>
+      <a href="#appearance">Appearance</a>
+    </nav>
+
+    <div class="settings-content">
+      <section class="settings-section" id="you">
+        <div class="settings-section__head"><h2>You</h2><p>Only what the journal needs. Nothing is required except a start.</p></div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Name</strong><span>Used on the welcome-back line. Optional.</span></div>
+          <div class="setting-row__control"><input class="input" value="Mara" aria-label="Name"></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Birth year</strong><span>Used only to stop the future at age 60. Year precision; no birthday is stored.</span></div>
+          <div class="setting-row__control"><input class="input" value="1972" inputmode="numeric" aria-label="Birth year"><span class="field__help">Remove it to show all horizons. The cap is a product boundary, not a health estimate.</span></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Country for support</strong><span>Chooses the crisis and domestic-violence numbers shown. Never guessed.</span></div>
+          <div class="setting-row__control"><select class="select" aria-label="Country for support"><option selected>United States</option><option>United Kingdom / Ireland</option><option>Australia</option><option>Canada</option><option>India</option><option>Elsewhere</option></select></div>
+        </div>
+        <div class="cluster"><button class="btn btn--primary" type="button">Save changes</button><span class="mono faint">Saved locally</span></div>
+      </section>
+
+      <section class="settings-section" id="ai">
+        <div class="settings-section__head"><h2>AI reader</h2><p>Optional and off by default. This panel is what appears after you choose to turn it on; the on-device reader never sends text.</p></div>
+        <div class="banner">
+          <div class="banner__content"><span class="banner__title">Browser-only, with your own key.</span><span class="banner__body">Morrow calls the provider directly. The provider must allow browser requests (CORS). The key is stored unencrypted in this browser and is never included in an export.</span></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Use the AI reader</strong><span>When off, only the on-device reader runs.</span></div>
+          <div class="setting-row__control"><label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span class="mono">On</span></label></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Endpoint</strong><span>An OpenAI-compatible base URL. https:// only, except localhost.</span></div>
+          <div class="setting-row__control"><input class="input" value="https://api.openai.com/v1" aria-label="AI endpoint"><span class="field__help">Changing the endpoint or model asks for consent again.</span></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Model</strong><span>The model name your provider expects.</span></div>
+          <div class="setting-row__control"><input class="input" value="gpt-4o-mini" aria-label="AI model"></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>API key</strong><span>Never logged, never exported, never sent anywhere except your provider.</span></div>
+          <div class="setting-row__control">
+            <div class="key-input-wrap"><input class="input" type="password" value="sk-morrow-demo-key-7Q" aria-label="API key"><button class="btn btn--secondary btn--sm" type="button">Show</button></div>
+            <span class="field__help">Stored unencrypted in this browser. Remove it on a shared device.</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Consent</strong><span>I understand the entry I read with the AI reader is sent to this provider, under their retention policy. Local-only entries are excluded.</span></div>
+          <div class="setting-row__control"><label class="check-row"><input type="checkbox" checked><span>Consent recorded 28 November 2026</span></label></div>
+        </div>
+        <div class="cluster"><button class="btn btn--secondary" type="button">Test connection</button><button class="btn btn--ghost" type="button">Remove key</button></div>
+      </section>
+
+      <section class="settings-section" id="privacy">
+        <div class="settings-section__head"><h2>Privacy</h2><p>Plain words, not a promise the browser cannot keep.</p></div>
+        <div class="banner banner--quiet">
+          <div class="banner__content"><span class="banner__title">Stored unencrypted in this browser.</span><span class="banner__body">No server, no account, no analytics. Anyone with access to this device or its browser extensions may be able to read your journal. Use a device passcode and a browser profile you trust.</span></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Local-only entries</strong><span>2 entries are kept away from the AI reader. The on-device reader still reads them when you ask.</span></div>
+          <div class="setting-row__control"><a class="link link--moss" href="calendar.html">Review the days</a></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Export everything</strong><span>JSON keeps every source and setting. Markdown is a readable diary. The AI key is not included.</span></div>
+          <div class="setting-row__control"><div class="cluster"><button class="btn btn--secondary" type="button">Export JSON</button><button class="btn btn--secondary" type="button">Export Markdown</button></div></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Delete everything</strong><span>Removes every Morrow key from this browser. Browser backups may still exist.</span></div>
+          <div class="setting-row__control"><button class="btn btn--clay" type="button">Delete everything</button></div>
+        </div>
+      </section>
+
+      <section class="settings-section" id="plan">
+        <div class="settings-section__head"><h2>Plan</h2><p>Trial, grace and demo billing, in plain words.</p></div>
+        <div class="banner"><div class="banner__content"><span class="banner__title">Trial · 5 days left.</span><span class="banner__body">No card. After the trial, writing, calendar, Now, history and export stay free. Future horizons and trade previews are the paid part.</span></div></div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Monthly</strong><span>$6.99 a month. Cancel in Settings while this is a demo.</span></div>
+          <div class="setting-row__control"><a class="btn btn--secondary" href="plans.html">Choose monthly</a></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Annual</strong><span>$49 a year. Save $34.88 against twelve monthly payments.</span></div>
+          <div class="setting-row__control"><a class="btn btn--primary" href="plans.html">Choose annual</a></div>
+        </div>
+        <p class="mono faint">Demo billing. No card is collected and no payment is taken.</p>
+      </section>
+
+      <section class="settings-section" id="appearance">
+        <div class="settings-section__head"><h2>Appearance</h2><p>Light for the morning, dark for the night, or follow the device.</p></div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Theme</strong><span>System is the default. The mockup switch at the corner is only for review.</span></div>
+          <div class="setting-row__control"><div class="cluster"><button class="btn btn--secondary btn--sm" type="button">Light</button><button class="btn btn--secondary btn--sm" type="button">Dark</button><button class="btn btn--primary btn--sm" type="button">System</button></div></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row__copy"><strong>Motion</strong><span>Morrow follows your device's reduced-motion setting. Nothing essential depends on animation.</span></div>
+          <div class="setting-row__control"><span class="mono faint">Follows device</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Main, phone">
+  <a href="today.html" ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 16.5h14M5 16.5V9l5-4.5L15 9v7.5M8 16.5v-4h4v4"/></svg><span>Today</span></a>
+  <a href="time.html" ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2.5 10h15M10 5.5V14M15 7.5l2.5 2.5L15 12.5"/></svg><span>Time</span></a>
+  <a href="calendar.html" ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="0.5"/><path d="M3 8h14M6.5 3v3M13.5 3v3"/></svg><span>Calendar</span></a>
+  <a href="settings.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/><circle cx="7" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="13" cy="10" r="1.5" fill="currentColor" stroke="none"/><circle cx="8" cy="14" r="1.5" fill="currentColor" stroke="none"/></svg><span>Settings</span></a>
+</nav>
+  <section class="state-board" aria-label="Other states for this screen">
+    <div class="state-board__head">
+      <h2 class="state-board__title">Other states</h2>
+      <p class="state-board__note">The main screen is above. These pieces show only what changes in each state; the frame is already on screen.</p>
+    </div>
+    <div class="state-grid"><div class="state-piece">
+  <div class="state-piece__label">AI reader off, the default</div>
+  <label class="switch"><input type="checkbox"><span class="switch__track"></span><span class="mono">Off</span></label>
+      <p style="margin-top:12px">Only the on-device reader runs. Nothing can leave the browser. The AI fields stay hidden until the person chooses to turn it on.</p>
+      <button class="btn btn--secondary" type="button">Set up the AI reader</button>
+</div><div class="state-piece state-piece--wide">
+  <div class="state-piece__label">AI connection failed</div>
+  <div class="banner banner--clay"><div class="banner__content"><span class="banner__title">The connection did not work.</span><span class="banner__body">This endpoint may not allow browser requests (CORS), the key may be invalid, or the request timed out after 20 seconds. Nothing was lost and no journal text was logged.</span></div></div>
+      <div class="cluster" style="margin-top:12px"><button class="btn btn--secondary" type="button">Try again</button><button class="btn btn--ghost" type="button">Use on-device only</button></div>
+</div><div class="state-piece">
+  <div class="state-piece__label">Delete confirmation</div>
+  <h3>Type DELETE to remove everything.</h3>
+      <p>There is no undo in this browser. Export a JSON copy first if you might want the journal later.</p>
+      <input class="input" value="DEL" aria-label="Type DELETE to confirm">
+      <div class="cluster" style="margin-top:10px"><button class="btn btn--secondary" type="button">Cancel</button><button class="btn btn--clay" type="button" disabled>Delete everything</button></div>
+</div><div class="state-piece">
+  <div class="state-piece__label">Export ready</div>
+  <div class="banner"><div class="banner__content"><span class="banner__title">morrow-export-2026-12-03.json</span><span class="banner__body">Includes entries, confirmed observations, sources, tests, subscription and settings. The AI key is left out.</span></div></div>
+      <div class="cluster" style="margin-top:12px"><button class="btn btn--primary" type="button">Download JSON</button><button class="btn btn--secondary" type="button">Download Markdown</button></div>
+</div></div>
+  </section>
+  <div class="mockup-bar" role="group" aria-label="Mockup controls">
+    <a class="mockup-bar__link" href="../index.html">All screens</a>
+    <button class="mockup-bar__button" type="button" data-theme-toggle>Dark</button>
+  </div>
+  <script src="mockup.js"></script>
+</body>
+</html>

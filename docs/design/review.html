@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morrow design review</title>
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .review-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 4px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .review-bar strong { font-size: 12px; font-weight: 600; margin-right: 6px; }
+  .review-bar a {
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .05em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .review-bar a[aria-current="true"] { border-color: var(--ink); color: var(--ink); }
+  .review-stage { overflow: auto; background: var(--paper-sunk); }
+  .review-frame { transform-origin: top left; border: 0; background: var(--paper); }
+  .review-note { padding: 8px 14px; color: var(--ink-faint); font-family: var(--font-mono); font-size: 9px; letter-spacing: .04em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="review-bar" id="bar">
+  <strong>Review</strong>
+  <a data-screen="welcome" href="?s=welcome&w=1440">Welcome</a>
+  <a data-screen="today" href="?s=today&w=1440">Today</a>
+  <a data-screen="reading" href="?s=reading&w=1440">Reading</a>
+  <a data-screen="time" href="?s=time&w=1440">Time</a>
+  <a data-screen="calendar" href="?s=calendar&w=1440">Calendar</a>
+  <a data-screen="settings" href="?s=settings&w=1440">Settings</a>
+  <a data-screen="safety" href="?s=safety&w=1440">Safety</a>
+  <a data-screen="plans" href="?s=plans&w=1440">Plans</a>
+  <span style="width:12px"></span>
+  <a data-width="1440" href="?w=1440">1440</a>
+  <a data-width="768" href="?w=768">768</a>
+  <a data-width="390" href="?w=390">390</a>
+</div>
+<p class="review-note" id="note"></p>
+<div class="review-stage" id="stage"></div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const screen = params.get("s") || "welcome";
+  const width = Number(params.get("w") || 1440);
+  const height = Number(params.get("h") || 1000);
+  const scale = Math.min(1, (window.innerWidth - 28) / width);
+  for (const a of document.querySelectorAll("[data-screen]")) {
+    a.setAttribute("aria-current", a.dataset.screen === screen ? "true" : "false");
+  }
+  for (const a of document.querySelectorAll("[data-width]")) {
+    a.setAttribute("aria-current", Number(a.dataset.width) === width ? "true" : "false");
+    a.href = `?s=${screen}&w=${a.dataset.width}`;
+  }
+  document.getElementById("note").textContent = `${screen} at ${width}px · scale ${(scale * 100).toFixed(0)}% · fixed iframe, real media queries`;  const frame = document.createElement("iframe");
+  frame.className = "review-frame";
+  frame.src = `screens/${screen}.html`;
+  frame.width = width;
+  frame.height = height;
+  frame.style.width = width + "px";
+  frame.style.height = height + "px";
+  frame.style.transform = `scale(${scale})`;
+  frame.style.marginBottom = `${-(1 - scale) * height}px`;
+  frame.title = `${screen} at ${width} pixels`;
+  document.getElementById("stage").appendChild(frame);
+</script>
+</body>
+</html>
