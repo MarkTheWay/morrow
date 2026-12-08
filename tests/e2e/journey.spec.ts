@@ -528,3 +528,25 @@ test("the paid surfaces are clearly a demo", async ({ page }) => {
   await page.getByRole("button", { name: /not now/i }).click();
   await expect(page.getByText(/demo checkout/i).first()).toBeVisible();
 });
+
+test("mood, week check-in, memories and private journal search", async ({page}) => {
+  await beginJournal(page);
+  const mood = page.getByLabel(/how did you feel today/i);
+  await mood.selectOption("Calm");
+  await page.reload();
+  await expect(mood).toHaveValue("Calm");
+  await goto(page, "/#/sample/today");
+  await page.getByText("On this day", {exact:true}).click();
+  await expect(page.getByText(/days ago, you wrote/).first()).toBeVisible();
+  await page.getByRole("button",{name:"Yes",exact:true}).click();
+  await page.getByRole("button",{name:"Try another week"}).click();
+  await page.getByRole("button",{name:"I tried it today"}).click();
+  await expect(page.getByText("1 of 7 days completed")).toBeVisible();
+  await goto(page, "/#/sample/history");
+  await page.getByText("Talk to your journal",{exact:true}).click();
+  await page.getByLabel(/Allow local search/).check();
+  await page.getByRole("button",{name:/most common bad habits/}).click();
+  await expect(page.getByText(/Source entries/).first()).toBeVisible();
+  await page.getByLabel(/Allow local search/).uncheck();
+  await expect(page.getByText(/Source entries/)).toHaveCount(0);
+});

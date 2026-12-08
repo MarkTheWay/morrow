@@ -73,7 +73,12 @@ export interface Observation {
  * no score, no streak and no end date. The field keeps its old name so stored
  * journals open without a migration.
  */
+export const MOODS = ["Calm", "Happy", "Energized", "Okay", "Tired", "Sad", "Anxious", "Frustrated"] as const;
+export type Mood = typeof MOODS[number];
+
 export interface Focus {
+  completed?: string[];
+  enjoyed?: boolean;
   habit: string;
   label: string;
   replacement: string;
@@ -130,6 +135,7 @@ export interface TradeTest {
 }
 
 export interface AppData {
+  moods?: Record<string, Mood>;
   schemaVersion: 1;
   profile: Profile;
   entries: Entry[];

@@ -1,3 +1,4 @@
+import { DailyExtras } from "../components/Reflections";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Shell } from "../components/Shell";
 import { Banner } from "../components/common";
@@ -63,6 +64,7 @@ function ClosedDay({
   observations: Observation[];
   base: string;
 }) {
+  const mood = useMorrow().data.moods?.[date];
   const good = observations.filter((o) => o.polarity === "good");
   const bad = observations.filter((o) => o.polarity === "bad");
   const isToday = date === today;
@@ -83,6 +85,7 @@ function ClosedDay({
       </header>
 
       <article className="closed-day" aria-label="The closed page">
+        {mood && <p className="eyebrow">Mood · {mood}</p>}
         <p className="closed-day__text">{entry.text}</p>
         <p className="closed-day__meta mono">
           {entry.sealedBy === "midnight" ? "Closed at midnight" : `Closed at ${clockTime(entry.sealedAt)}`} ·{" "}
@@ -517,6 +520,7 @@ export function Today({ date }: { date: string }) {
             Your page for {formatLongDate(closedAtMidnight)} is sealed with its last saved words. A new day is open.
           </Banner>
         ) : null}
+        {phase !== "reading" && <DailyExtras />}
         {draftRestored && phase === "write" ? (
           <Banner title="An unsaved draft was restored.">
             It was written {initialDraft ? new Date(initialDraft.updatedAt).toLocaleString() : "earlier"}. The page still

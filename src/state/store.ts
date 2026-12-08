@@ -566,3 +566,31 @@ export function deleteEverything(): void {
     closedAtMidnight: null,
   });
 }
+
+export function recordMood(mood: import("../lib/types").Mood | null) {
+  mutate(data => {
+    const moods = { ...data.moods };
+    if (mood) moods[todayKey()] = mood;
+    else delete moods[todayKey()];
+    return { ...data, moods };
+  });
+}
+
+export function updateWeek(action: "check" | "again" | boolean) {
+  mutate(data => {
+    const f = data.focus;
+    if (!f) return data;
+    const today = todayKey();
+    const done = new Set(f.completed);
+    if (action === "check" && today >= f.startDate && today < addDays(f.startDate, 7)) {
+      if (done.has(today)) done.delete(today);
+      else done.add(today);
+      f.completed = [...done];
+    } else if (action === "again" && typeof f.enjoyed === "boolean") {
+      f.startDate = today;
+      f.completed = [];
+      delete f.enjoyed;
+    } else if (typeof action === "boolean") f.enjoyed = action;
+    return data;
+  });
+}

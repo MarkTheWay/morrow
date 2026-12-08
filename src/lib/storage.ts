@@ -1,6 +1,6 @@
-import { emptyAppData } from "./types";
+import { emptyAppData, MOODS, type Mood } from "./types";
 import type { AppData, Draft, Entry, Focus, Observation, Polarity } from "./types";
-import { isDateKey } from "./dates";
+import { addDays, isDateKey } from "./dates";
 import { normalizeDomains, unitForLabel } from "./domains";
 
 export const KEYS = {
@@ -143,6 +143,9 @@ function normalizeFocus(raw: unknown): Focus | null {
     habit,
     label: text(value.label, habit).trim().slice(0, 40) || habit.slice(0, 40),
     replacement,
+    ...(Array.isArray(value.completed) ? { completed: [...new Set(value.completed.filter((d): d is string =>
+      typeof d === "string" && isDateKey(d) && d >= startDate && d < addDays(startDate, 7)))] } : {}),
+    ...(typeof value.enjoyed === "boolean" ? { enjoyed: value.enjoyed } : {}),
     startDate,
     createdAt,
     sample: value.sample === true,
@@ -170,6 +173,8 @@ export function normalizeData(input: unknown): AppData | null {
     tests: Array.isArray(raw.tests) ? (raw.tests as AppData["tests"]) : [],
     subscription: normalizeSubscription(raw.subscription),
     safety: raw.safety ? { ...base.safety, ...(raw.safety as object) } : base.safety,
+    moods: Object.fromEntries(Object.entries((raw.moods ?? {}) as Loose)
+      .filter(([date, mood]) => isDateKey(date) && MOODS.includes(mood as Mood))) as Record<string, Mood>,
     focus: normalizeFocus(raw.focus),
     // Older stores may carry settings.aiEnabled. The reader is always on now,
     // so the flag is deliberately ignored rather than allowed to turn it off.

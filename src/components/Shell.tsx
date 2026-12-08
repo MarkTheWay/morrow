@@ -1,11 +1,11 @@
+import { MorrowLogo } from "../components/MorrowLogo";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { isSampleRoute } from "../lib/route";
 
 export function Wordmark({ small = false, href = "#/today" }: { small?: boolean; href?: string }) {
   return (
     <a className={`brand${small ? " brand--small" : ""}`} href={href} aria-label="Morrow">
-      <span className="brand__name">Morrow</span>
-      <span className="brand__mark" aria-hidden="true" />
+      <MorrowLogo />
     </a>
   );
 }

@@ -1,3 +1,4 @@
+import { MorrowLogo } from "../components/MorrowLogo";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { completeOnboarding, useMorrow } from "../state/store";
 import { navigate } from "../lib/route";
@@ -178,7 +179,7 @@ export function Welcome() {
       <main id="main" className="start-page">
         <header className="start-page__top">
           <a className="vana-logo" href="#/welcome" aria-label="Morrow">
-            Morrow
+            <MorrowLogo />
           </a>
           <button className="link link--quiet" type="button" onClick={() => setStarting(false)}>
             Back to the welcome
@@ -259,7 +260,7 @@ export function Welcome() {
 
       <header className="vana-nav">
         <a className="vana-logo" href="#/welcome" aria-label="Morrow">
-          Morrow
+          <MorrowLogo />
         </a>
         <nav className="vana-nav__links" aria-label="Sections">
           <a
@@ -344,7 +345,7 @@ export function Welcome() {
           <div className="vana-mobile__panel">
             <div className="vana-mobile__top">
               <a className="vana-logo" href="#/welcome" aria-label="Morrow">
-                Morrow
+                <MorrowLogo />
               </a>
               <button ref={menuClose} type="button" onClick={() => setMenuOpen(false)}>
                 Close
@@ -622,7 +623,7 @@ export function Welcome() {
         <div className="vana-footer__line" />
         <div className="vana-footer__grid">
           <a className="vana-footer__logo" href="#/welcome" aria-label="Morrow">
-            Morrow
+            <MorrowLogo />
           </a>
           <div className="vana-footer__column">
             <span>Journal</span>

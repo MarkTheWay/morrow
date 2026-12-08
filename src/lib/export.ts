@@ -7,6 +7,7 @@ export function buildJsonExport(data: AppData): string {
     schemaVersion: data.schemaVersion,
     exportedAt: new Date().toISOString(),
     profile: data.profile,
+    moods: data.moods ?? {},
     entries: data.entries.filter((e) => !e.sample),
     observations: data.observations.filter((o) => !o.sample),
     tests: data.tests,
@@ -22,6 +23,10 @@ export function buildMarkdownExport(data: AppData): string {
   const lines: string[] = ["# Morrow", ""];
   if (data.profile.name) lines.push(`Journal of ${data.profile.name}.`, "");
   lines.push(`Exported ${new Date().toLocaleString()}.`, "");
+  for (const [day, mood] of Object.entries(data.moods ?? {}).sort()) lines.push(day + " · " + mood, "");
+  if (data.focus && !data.focus.sample) {
+    lines.push("Experiment: " + data.focus.replacement, "Completed: " + (data.focus.completed ?? []).join(", "), "");
+  }
   const entries = [...data.entries].filter((e) => !e.sample).sort((a, b) => (a.date < b.date ? -1 : 1));
   for (const entry of entries) {
     lines.push(`## ${formatLongDate(entry.date)}`, "");

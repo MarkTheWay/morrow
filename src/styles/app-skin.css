@@ -3516,3 +3516,17 @@
 .replacement-picker small { display: block; font-size: .8rem; }
 .replacement-picker .input { display: block; width: 100%; min-width: 0; font-size: 16px; }
 .replacement-picker button { margin-top: .6rem; }
+
+.journal-extra { margin: 1.2rem 0; padding: 1rem 0; border-block: 1px solid currentColor; display: grid; gap: .8rem; grid-template-columns: minmax(0,1fr); overflow-wrap: anywhere; font-size: 1rem; line-height: 1.55; }
+.journal-extra summary, .journal-extra label, .journal-extra .link { display: block; cursor: pointer; min-height: 44px; padding-block: .6rem; text-align: left; white-space: normal; }
+.journal-extra summary { display: list-item; font-weight: 600; }
+.journal-extra .select, .journal-extra .input { width: 100%; margin-block: .5rem; font-size: 1rem; }
+.journal-extra progress { width: 100%; accent-color: var(--vana-orange); }
+.journal-extra [aria-pressed=true] { outline: 2px solid currentColor; }
+.journal-extra article { padding-block: .75rem; }
+.journal-extra a { text-decoration: underline; }
+
+.morrow-logo { display: block; width: 9.5rem; height: auto; max-width: 100%; }
+.brand--small .morrow-logo { width: clamp(5rem, 24vw, 7.25rem); }
+.vana-footer__logo .morrow-logo { width: min(100%, 18rem); }
+@media (max-width: 600px) { .vana-logo .morrow-logo { width: 7rem; } }

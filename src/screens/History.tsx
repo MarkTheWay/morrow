@@ -1,3 +1,4 @@
+import { JournalQuestions } from "../components/Reflections";
 import { useMemo } from "react";
 import { Shell } from "../components/Shell";
 import { DayStrip, Source } from "../components/common";
@@ -258,6 +259,7 @@ export function History() {
           </p>
         </header>
 
+        <JournalQuestions />
         <HistoryBody
           evidence={evidence}
           readDates={readDates}
