@@ -29,7 +29,7 @@ describe("offerIdeas", () => {
         quote: "I scrolled on the phone until 2 in the morning.",
       }),
     ]);
-    expect(bad.replacement).toBe("Choose a time to put the screen away");
+    expect(bad.replacement).toBe("Put the phone aside and read a page of a book");
   });
 
   it("gives daytime scrolling a different idea", () => {
@@ -42,7 +42,7 @@ describe("offerIdeas", () => {
         quote: "I scrolled on the phone after lunch.",
       }),
     ]);
-    expect(bad.replacement).toBe("Choose where to keep the phone during focus time");
+    expect(bad.replacement).toBe("Put the phone down and take a short walk");
   });
 
   it("gives late gaming an idea for the same time", () => {
@@ -55,7 +55,7 @@ describe("offerIdeas", () => {
         quote: "I was gaming from 8pm to midnight.",
       }),
     ]);
-    expect(bad.replacement).toBe("Choose a time to stop gaming");
+    expect(bad.replacement).toBe("Swap the last round for a quiet song before bed");
   });
 
   it("does not answer a late night with sleep at that same time", () => {
@@ -68,10 +68,10 @@ describe("offerIdeas", () => {
         quote: "I slept at 2 in the morning.",
       }),
     ]);
-    expect(bad.replacement).toBe("Choose a time to wind down");
+    expect(bad.replacement).toBe("Dim the lights and read a few pages before bed");
   });
 
-  it("offers water for drinking and nothing for smoking", () => {
+  it("offers concrete alternatives for drinking and smoking", () => {
     const [drink, smoke] = offerIdeas([
       proposal({
         id: "drink",
@@ -88,11 +88,11 @@ describe("offerIdeas", () => {
         quote: "I smoked a cigarette.",
       }),
     ]);
-    expect(drink.replacement).toBe("Pause and choose what you want to drink");
-    expect(smoke.replacement).toBe("");
+    expect(drink.replacement).toBe("Try sparkling water with lime");
+    expect(smoke.replacement).toContain("fruit");
   });
 
-  it("never forces an idea onto an unclear bad habit", () => {
+  it("suggests a listening habit for arguments", () => {
     const [bad] = offerIdeas([
       proposal({
         id: "argue",
@@ -102,7 +102,7 @@ describe("offerIdeas", () => {
         quote: "I argued with my brother.",
       }),
     ]);
-    expect(bad.replacement).toBe("");
+    expect(bad.replacement).toContain("ask one question");
   });
 
   it("leaves a good habit alone", () => {
@@ -126,10 +126,10 @@ describe("offerIdeas", () => {
         label: "Scrolled on the phone",
         polarity: "bad",
         quote: "I scrolled until midnight.",
-        replacement: "Choose a time to put the screen away",
+        replacement: "Put the phone aside and read a page of a book",
       }),
     ]);
-    expect(bad.replacement).toBe("Choose a time to put the screen away");
+    expect(bad.replacement).toBe("Put the phone aside and read a page of a book");
   });
 
   it("drops an idea when the habit itself is medical", () => {
@@ -155,7 +155,7 @@ describe("offerIdeas", () => {
         quote: "I scrolled in bed until 1:40 am.",
       }),
     ]);
-    expect(scroll.replacement).toBe("Choose a time to put the screen away");
+    expect(scroll.replacement).toBe("Put the phone aside and read a page of a book");
   });
 
   it("reads an eleven o'clock hour as late", () => {
@@ -168,7 +168,7 @@ describe("offerIdeas", () => {
         quote: "I gamed until 11:30pm.",
       }),
     ]);
-    expect(game.replacement).toBe("Choose a time to stop gaming");
+    expect(game.replacement).toBe("Swap the last round for a quiet song before bed");
   });
 
   it("does not call an afternoon hour late", () => {
@@ -181,7 +181,7 @@ describe("offerIdeas", () => {
         quote: "I scrolled at 2 in the afternoon.",
       }),
     ]);
-    expect(scroll.replacement).toBe("Choose where to keep the phone during focus time");
+    expect(scroll.replacement).toBe("Put the phone down and take a short walk");
   });
 
   it("keeps the five-habit day free of one repeated idea", () => {
@@ -226,9 +226,9 @@ describe("offerIdeas", () => {
     expect(out.map((item) => item.replacement)).toEqual([
       "",
       "",
-      "Choose a time to stop gaming",
-      "Choose a time to put the screen away",
-      "Choose a time to wind down",
+      "Swap the last round for a quiet song before bed",
+      "Put the phone aside and read a page of a book",
+      "Dim the lights and read a few pages before bed",
     ]);
   });
 });

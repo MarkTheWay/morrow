@@ -65,7 +65,7 @@ export function Safety({ mode, date }: { mode: Mode; date: string | null }) {
   function pause() {
     pauseFuture();
     logEvent("info", "safety.future_paused");
-    setMessage("The future is paused. You can close this page and keep writing.");
+    setMessage("Patterns are paused. You can close this page and keep writing.");
   }
 
   return (
@@ -95,7 +95,7 @@ export function Safety({ mode, date }: { mode: Mode; date: string | null }) {
         </p>
         <p className="safety-note">
           Morrow is not a crisis service. If you are in immediate danger, call your local emergency number. You can
-          still save today&apos;s writing without analysis, and the future will wait.
+          still save today&apos;s writing without analysis, and pause Patterns.
           {date ? ` This page is about ${formatLongDate(date)}.` : ""}
         </p>
 
@@ -197,12 +197,12 @@ export function Safety({ mode, date }: { mode: Mode; date: string | null }) {
           </button>
           {high && !data.safety.futurePaused ? (
             <button className="btn btn--secondary" type="button" onClick={pause}>
-              Pause the future
+              Pause Patterns
             </button>
           ) : null}
           {data.safety.futurePaused ? (
             <button className="btn btn--secondary" type="button" onClick={resume}>
-              I&apos;m safe right now · resume the future
+              I&apos;m safe right now · resume Patterns
             </button>
           ) : null}
           <a className="btn btn--ghost" href={`#${sample ? "/sample" : ""}/today`}>
@@ -223,8 +223,8 @@ export function Safety({ mode, date }: { mode: Mode; date: string | null }) {
         </div>
         <p className="mono faint" style={{ marginTop: 18 }}>
           {data.safety.futurePaused
-            ? `The future is paused${data.safety.pausedAt ? ` since ${formatLongDate(data.safety.pausedAt.slice(0, 10))}` : ""}.`
-            : "The future is not paused. This page did not change the entry."}{" "}
+            ? `Patterns are paused${data.safety.pausedAt ? ` since ${formatLongDate(data.safety.pausedAt.slice(0, 10))}` : ""}.`
+            : "Patterns are available. This page did not change the entry."}{" "}
           Crisis text is not used in any number. This pause and any resume are dated.
         </p>
       </main>

@@ -18,9 +18,7 @@ const DIRECTION_WORD: Record<DomainView["direction"], string> = {
 };
 
 /**
- * A radar of the seven parts of a life. The violet polygon is the current
- * shape: the share of reading days with a good habit. The cream outline is
- * the potential shape if bad-only days were good. Neither is a score.
+ * The two shapes show days with a good habit and days with any habit.
  */
 export function DomainField({
   domains,
@@ -35,8 +33,8 @@ export function DomainField({
     const angle = ((-90 + (360 / domains.length) * index) * Math.PI) / 180;
     const cos = Math.cos(angle);
     const sin = Math.sin(angle);
-    const current = domain.currentShare ?? 0;
-    const potential = domain.potentialShare ?? 0;
+    const current = domain.goodShare ?? 0;
+    const potential = domain.activeShare ?? 0;
     return {
       ...domain,
       axisX: CENTER + RADIUS * cos,
@@ -53,7 +51,7 @@ export function DomainField({
   const polygon = (xKey: "currentX" | "potentialX", yKey: "currentY" | "potentialY") =>
     points.map((point) => `${point[xKey]},${point[yKey]}`).join(" ");
 
-  const hasShape = points.some((point) => point.currentShare !== null);
+  const hasShape = points.some((point) => point.goodShare !== null);
   const readingDays = domains[0]?.readingDays ?? 0;
   const caption = hasShape
     ? "The rings are quarters of the days you saved a reading for."
@@ -88,7 +86,7 @@ export function DomainField({
               <polygon className="radar-current" points={polygon("currentX", "currentY")} />
 
               {points.map((point) =>
-                point.potentialShare === null ? null : (
+                point.activeShare === null ? null : (
                   <circle
                     key={`${point.id}-potential`}
                     className="radar-vertex radar-vertex--potential"
@@ -99,7 +97,7 @@ export function DomainField({
                 ),
               )}
               {points.map((point) =>
-                point.currentShare === null ? null : (
+                point.goodShare === null ? null : (
                   <circle
                     key={`${point.id}-current`}
                     className="radar-vertex radar-vertex--current"
@@ -125,9 +123,9 @@ export function DomainField({
             aria-label={`${point.short}${point.short !== point.label ? ` (${point.label})` : ""}: ${
               DIRECTION_WORD[point.direction]
             }. ${
-              point.currentShare === null
+              point.goodShare === null
                 ? "Shape waiting for three reading days."
-                : `Current ${point.goodDays} of ${point.readingDays} reading days. Potential ${point.activeDays} of ${point.readingDays}.`
+                : `Good habits on ${point.goodDays} of ${point.readingDays} reading days. Any habit on ${point.activeDays} of ${point.readingDays}.`
             } ${point.directionCopy}`}
             onClick={() => onSelect(point.id)}
           >
@@ -138,10 +136,10 @@ export function DomainField({
 
       <div className="domain-field__legend" aria-label="What the shapes mean">
         <span>
-          <i className="domain-key domain-key--current" /> Current
+          <i className="domain-key domain-key--current" /> Good habits
         </span>
         <span>
-          <i className="domain-key domain-key--potential" /> Potential
+          <i className="domain-key domain-key--potential" /> Any habit
         </span>
         <span>
           <i className="domain-key domain-key--quiet" /> Quiet
@@ -150,7 +148,7 @@ export function DomainField({
 
       <p className="domain-field__caption">{caption}</p>
       <p className="domain-field__note">
-        Potential treats a day that held only a bad habit as a good one. It adds no days you did not write.
+        The outline counts days with any habit in each area. The fill counts days with at least one Good habit.
       </p>
     </div>
   );

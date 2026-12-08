@@ -4,7 +4,7 @@ import { Banner, Source } from "../components/common";
 import { DomainField } from "../components/DomainField";
 import { FocusNote } from "../components/FocusNote";
 import { WhatIf } from "../components/WhatIf";
-import { buildDomainViews, futureSummary } from "../lib/domains";
+import { buildDomainViews, patternsSummary } from "../lib/domains";
 import { getEvidence } from "../lib/frequency";
 import { getFocusEvidence } from "../lib/focus";
 import { buildScenarios, type ScenarioView } from "../lib/scenarios";
@@ -43,25 +43,21 @@ function DomainDetail({
 
       <p className="domain-detail__evidence">{domain.evidenceCopy}</p>
 
-      {domain.currentShare !== null ? (
-        <div className="domain-shape" aria-label="Current and potential shape">
+      {domain.goodShare !== null ? (
+        <div className="domain-shape" aria-label="Days with recorded habits">
           <div className="domain-shape__stat">
-            <span className="domain-shape__label">Current</span>
+            <span className="domain-shape__label">Good habits</span>
             <strong>
               {domain.goodDays} <span>/ {domain.readingDays}</span>
             </strong>
             <small>reading days with a good habit</small>
           </div>
           <div className="domain-shape__stat domain-shape__stat--potential">
-            <span className="domain-shape__label">Potential</span>
+            <span className="domain-shape__label">Any habit</span>
             <strong>
               {domain.activeDays} <span>/ {domain.readingDays}</span>
             </strong>
-            <small>
-              {domain.badOnlyDays
-                ? `if the ${domain.badOnlyDays} bad-only ${domain.badOnlyDays === 1 ? "day" : "days"} were good`
-                : "no bad-only days here"}
-            </small>
+            <small>reading days with any habit in this area</small>
           </div>
         </div>
       ) : null}
@@ -98,26 +94,25 @@ function DomainDetail({
         <section className="scenario-block" aria-labelledby={`scenario-${domain.id}`}>
           <div className="scenario-block__head">
             <span className="eyebrow" id={`scenario-${domain.id}`}>
-              What this could mean
+              In your words
             </span>
-            <span className="mono faint">A possibility, not a prediction</span>
+            <span className="mono faint">From saved readings</span>
           </div>
           <div className="scenario-grid">
             {scenarios.map((scenario) => (
               <article
                 className={`scenario-card scenario-card--${scenario.polarity}`}
                 key={scenario.id}
-                aria-label={`${scenario.title}: a general possibility`}
+                aria-label={`${scenario.title}: saved entry`}
               >
                 <span className="scenario-card__lane">
                   {scenario.polarity === "good" ? "Good habit" : "Bad habit"}
                 </span>
                 <h3 className="scenario-card__title">{scenario.title}</h3>
-                <p className="scenario-card__possibility">{scenario.possibility}</p>
+                <p className="scenario-card__possibility">“{scenario.observations[0].quote}”</p>
                 <p className="scenario-card__evidence mono faint">
                   {scenario.label} appears on {scenario.happenedDays} of {scenario.readingDays} reading days.
                 </p>
-                <p className="scenario-card__limit">{scenario.limit}</p>
                 {scenario.experiment ? (
                   <div className="scenario-card__choice">
                     <p className="scenario-card__idea">
@@ -145,33 +140,11 @@ function DomainDetail({
               </article>
             ))}
           </div>
-          <p className="scenario-block__note">
-            These lines come from a short, general list the app owns. They are not a forecast for you, not a diagnosis,
-            and not a promise. The journal cannot know what else is happening in your life.
-          </p>
         </section>
       ) : null}
 
-      {domain.direction !== "quiet" ? (
-        <>
-          <div className="horizon-grid">
-            {domain.horizons.map((horizon) => (
-              <div className="horizon" key={horizon.label}>
-                <span className="horizon__label">{horizon.label}</span>
-                <p>{horizon.copy}</p>
-              </div>
-            ))}
-          </div>
-
-          <p className="domain-caveat">
-            These are counts at the rate you wrote, not promises. The last three weeks repeated is a description, not a
-            forecast. A day without a reading stays silent.
-          </p>
-        </>
-      ) : domain.habits.length ? (
-        <p className="domain-horizons-wait">
-          A horizon opens when this part of life has at least three reading days. One day is a lens, not a direction.
-        </p>
+      {domain.direction === "quiet" && domain.habits.length ? (
+        <p className="domain-horizons-wait">The chart needs at least three saved reading days.</p>
       ) : null}
 
       {unique.length ? (
@@ -199,7 +172,7 @@ function DomainDetail({
   );
 }
 
-export function Future() {
+export function Patterns() {
   const { data } = useMorrow();
   const today = useToday();
   const sample = isSampleRoute();
@@ -250,8 +223,8 @@ export function Future() {
 
   return (
     <Shell
-      active="future"
-      crumbs="Future"
+      active="patterns"
+      crumbs="Patterns"
       actions={
         <a className="link link--quiet" href={`${base}/today`}>
           Write today
@@ -265,31 +238,29 @@ export function Future() {
         <header className="future-head">
           <div>
             <span className="eyebrow">
-              The future · {readingDays} reading day{readingDays === 1 ? "" : "s"} · the last three weeks
+              Patterns · {readingDays} reading day{readingDays === 1 ? "" : "s"} · the last three weeks
             </span>
             <h1 className="page-title" id="future-title" tabIndex={-1}>
-              Where the days could lead.
+              Patterns in your days.
             </h1>
             <p className="lede">
-              Seven parts of a life, drawn from what you actually wrote. The violet shape is now; the cream outline is
-              the possibility if the bad-only days were good. Open a part to see the habits, the sentences behind them,
-              and one cautious line about what a repeated pattern could mean.
+              Choose an area to see which habits came up, how often you mentioned them and the sentences they came from.
             </p>
           </div>
           <div className="future-head__aside">
-            <span className="reading-reader">Evidence and possibility</span>
-            <span className="mono faint">Not a prediction about you</span>
+            <span className="reading-reader">Seven areas of life</span>
+            <span className="mono faint">Based on saved readings</span>
           </div>
         </header>
 
         {data.safety.futurePaused ? (
           <Banner
             tone="clay"
-            title="The future is paused."
+            title="Patterns are paused."
             actions={
               <div className="cluster">
                 <button className="btn btn--secondary btn--sm" type="button" onClick={resumeFuture}>
-                  Resume the future
+                  Resume Patterns
                 </button>
                 <a className="btn btn--ghost btn--sm" href={`${base}/safety`}>
                   Support
@@ -297,8 +268,7 @@ export function Future() {
               </div>
             }
           >
-            You chose to let the future wait. Nothing has been deleted, and you can resume whenever you want. Writing
-            stays open.
+            Your entries are still here. You can keep writing and resume Patterns whenever you’re ready.
           </Banner>
         ) : null}
 
@@ -311,7 +281,7 @@ export function Future() {
 
         {focus && focusEvidence ? <FocusNote focus={focus} evidence={focusEvidence} onRelease={letGo} /> : null}
 
-        <p className="sr-only">{futureSummary(domains)}</p>
+        <p className="sr-only">{patternsSummary(domains)}</p>
 
         <div className="future-layout">
           <DomainField domains={domains} selected={active.id} onSelect={setChosen} />
@@ -329,17 +299,16 @@ export function Future() {
           <summary>
             <span className="what-if__title">
               <span className="eyebrow">Optional</span>
-              <strong>What if one habit changed?</strong>
+              <strong>Compare weekly rates</strong>
             </span>
-            <span className="what-if__hint">One habit, two rates, one year. Arithmetic, not prophecy.</span>
+            <span className="what-if__hint">Compare a habit with a target you choose.</span>
           </summary>
           <WhatIf base={base} sample={sample} />
         </details>
 
         <footer className="future-foot">
           <p>
-            Morrow does not diagnose, predict disease, estimate a lifespan, or promise an outcome. A scenario is one
-            general possibility, not a forecast about you. Every line begins with a sentence you wrote.
+            Only days with a saved reading count. If you mentioned a habit several times in one day, it counts once.
           </p>
           <div className="cluster">
             <a className="btn btn--secondary" href={`${base}/history`}>

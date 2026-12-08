@@ -2,7 +2,7 @@ import type { EvidenceSummary, HabitEvidence } from "./frequency";
 import type { DomainId, Observation, Polarity } from "./types";
 
 /**
- * The seven parts of a life the future screen reads. A domain is a place a
+ * The seven parts of a life the Patterns screen reads. A domain is a place a
  * habit lands, never a diagnosis and never a score. The order here is the
  * order of the field and the pills.
  */
@@ -188,12 +188,6 @@ export interface DomainHabitView {
   observations: Observation[];
 }
 
-export interface DomainHorizon {
-  label: string;
-  weeks: number;
-  copy: string;
-}
-
 export interface DomainView {
   id: DomainId;
   label: string;
@@ -208,21 +202,13 @@ export interface DomainView {
   badOnlyDays: number;
   readingDays: number;
   /** The share of reading days with a good habit, or null when the shape waits. */
-  currentShare: number | null;
+  goodShare: number | null;
   /** The share if bad-only days became good, or null when the shape waits. */
-  potentialShare: number | null;
+  activeShare: number | null;
   evidenceCopy: string;
   habits: DomainHabitView[];
-  horizons: DomainHorizon[];
   slope: number;
 }
-
-export const DOMAIN_HORIZONS = [
-  { label: "1 month", weeks: 4.345 },
-  { label: "3 months", weeks: 13.04 },
-  { label: "6 months", weeks: 26.09 },
-  { label: "12 months", weeks: 52.18 },
-] as const;
 
 const DIRECTION_LABEL: Record<DomainDirection, string> = {
   lifting: "More Good habits",
@@ -233,7 +219,7 @@ const DIRECTION_LABEL: Record<DomainDirection, string> = {
 
 const DIRECTION_COPY: Record<DomainDirection, string> = {
   lifting: "More Good-labeled habits appeared in the recent days you saved. This describes the notes, not a result in your life.",
-  holding: "The mix of Good and Bad habits looks similar in the days you saved. This is a description, not a prediction.",
+  holding: "The mix of Good and Bad habits looks similar in the days you saved.",
   slipping: "More Bad-labeled habits appeared in the recent days you saved. This describes the notes, not a judgment about you.",
   quiet: "There are not enough saved days to describe a pattern yet.",
 };
@@ -260,23 +246,6 @@ function sortHabits(habits: DomainHabitView[]): DomainHabitView[] {
     if (a.happenedDays !== b.happenedDays) return b.happenedDays - a.happenedDays;
     return a.label.localeCompare(b.label);
   });
-}
-
-function horizonCopy(habits: DomainHabitView[], weeks: number): string {
-  const good = habits.find((habit) => habit.polarity === "good" && habit.happenedDays > 0);
-  const bad = habits.find((habit) => habit.polarity === "bad" && habit.happenedDays > 0);
-  const count = (habit: DomainHabitView | undefined) =>
-    habit ? Math.max(0, Math.round(habit.ratePerWeek * weeks)) : 0;
-  const goodCount = count(good);
-  const badCount = count(bad);
-
-  if (goodCount >= 1 && badCount >= 1 && good && bad) {
-    return `If the recent pattern repeated, around ${goodCount} more ${good.unit} and ${badCount} more ${bad.unit} could appear in your notes.`;
-  }
-  if (goodCount >= 1 && good) return `About ${goodCount} more ${good.unit}.`;
-  if (badCount >= 1 && bad) return `About ${badCount} more ${bad.unit}.`;
-  if (good || bad) return "Too few to count yet.";
-  return "No clear habit here yet.";
 }
 
 function directionFor(
@@ -346,8 +315,8 @@ export function buildDomainViews(evidence: EvidenceSummary): DomainView[] {
     // The shape needs a few days before it can be drawn. One day is a lens,
     // not a direction; a shape made from it would be false precision.
     const shapeReady = evidence.readingDays >= 3 && activeDays > 0;
-    const currentShare = shapeReady ? Math.min(1, goodDays / evidence.readingDays) : null;
-    const potentialShare = shapeReady ? Math.min(1, activeDays / evidence.readingDays) : null;
+    const goodShare = shapeReady ? Math.min(1, goodDays / evidence.readingDays) : null;
+    const activeShare = shapeReady ? Math.min(1, activeDays / evidence.readingDays) : null;
 
     return {
       id: def.id,
@@ -362,28 +331,23 @@ export function buildDomainViews(evidence: EvidenceSummary): DomainView[] {
       activeDays,
       badOnlyDays,
       readingDays: evidence.readingDays,
-      currentShare,
-      potentialShare,
+      goodShare,
+      activeShare,
       evidenceCopy,
       habits: domainHabits,
-      horizons: DOMAIN_HORIZONS.map((horizon) => ({
-        label: horizon.label,
-        weeks: horizon.weeks,
-        copy: horizonCopy(domainHabits, horizon.weeks),
-      })),
       slope,
     };
   });
 }
 
 /** A sentence for screen readers, so the radar is never only a picture. */
-export function futureSummary(domains: DomainView[]): string {
+export function patternsSummary(domains: DomainView[]): string {
   return domains
     .map((domain) => {
       const shape =
-        domain.currentShare === null
+        domain.goodShare === null
           ? "shape waiting for three reading days"
-          : `current ${domain.goodDays} of ${domain.readingDays} reading days, potential ${domain.activeDays} of ${domain.readingDays}`;
+          : `good habits on ${domain.goodDays} of ${domain.readingDays} reading days, any habit on ${domain.activeDays} of ${domain.readingDays}`;
       return `${domain.label}: ${domain.directionLabel.toLowerCase()}. ${shape}. ${domain.directionCopy}`;
     })
     .join(" ");

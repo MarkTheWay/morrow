@@ -217,8 +217,8 @@ function HistoryBody({
           A line counts the days a habit appeared, out of the days Morrow could read. This is a description, never a
           score.
         </p>
-        <a className="btn btn--primary" href={`${base}/future`}>
-          See the future
+        <a className="btn btn--primary" href={`${base}/patterns`}>
+          View patterns
         </a>
       </div>
     </>

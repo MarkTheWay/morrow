@@ -176,7 +176,7 @@ export function Calendar() {
                 </h2>
                 {entry.safetySaved ? (
                   <Banner tone="clay" title="Safety came first.">
-                    The writing is here. No habits were read from this day, and the future did not use it.
+                    The writing is here. No habits were read from this day, so it doesn’t count toward your patterns.
                   </Banner>
                 ) : null}
                 <div className="journal__sheet past-entry__sheet">

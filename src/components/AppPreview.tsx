@@ -91,7 +91,7 @@ export function AppPreview({ variant }: { variant: Variant }) {
                 <LaneRow label="Late night" count="4 / 14" />
               </div>
             </div>
-            <div className="mini-primary">See the future</div>
+            <div className="mini-primary">View patterns</div>
           </>
         ) : null}
 
@@ -131,7 +131,7 @@ export function AppPreview({ variant }: { variant: Variant }) {
 
         <div className="mini-tabs">
           <span>Today</span>
-          <span>Future</span>
+          <span>Patterns</span>
           <span>More</span>
         </div>
       </div>

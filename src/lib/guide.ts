@@ -21,7 +21,7 @@ export const GUIDE_STEPS: GuideStep[] = [
   {
     id: "welcome",
     title: "This journal is yours.",
-    body: "Morrow keeps the writing in this browser, not in an account. Today is where you write. Future is where saved days become a picture. More holds History, Calendar, Settings and Support.",
+    body: "Morrow keeps the writing in this browser, not in an account. Today is where you write. Patterns shows which habits appear in your saved readings. More holds History, Calendar, Settings and Support.",
     route: "/today",
     target: ".topbar",
   },
@@ -53,17 +53,17 @@ export const GUIDE_STEPS: GuideStep[] = [
     fallbackTarget: ".composer",
   },
   {
-    id: "future",
-    title: "The future is a picture, not a score.",
+    id: "patterns",
+    title: "Explore your patterns.",
     body: "Each part of the radar is built from saved reading days. Press a part to see the habits behind it, how often they appeared, and the sentences that named them.",
-    route: "/future",
+    route: "/patterns",
     target: ".domain-field",
   },
   {
     id: "scenario",
-    title: "A pattern can point ahead.",
-    body: "Scenario cards say what a repeated pattern could make easier or harder. They are general possibilities, not predictions. A Bad habit may offer one small experiment; press Try this only if it fits, and Let it go whenever you want.",
-    route: "/future",
+    title: "Look back at your words.",
+    body: "Each card shows how often a habit appeared and quotes your journal. To try an optional experiment, press Try this. Choose Let it go to remove it.",
+    route: "/patterns",
     target: ".scenario-block",
     fallbackTarget: ".domain-detail",
   },
@@ -76,7 +76,7 @@ export const GUIDE_STEPS: GuideStep[] = [
   {
     id: "done",
     title: "You know the loop.",
-    body: "Write the day. Read it. Correct what is wrong. Save it. Open Future when you want to see what the saved days add up to.",
+    body: "Write the day. Read it. Correct what is wrong. Save it. Open Patterns when you want to see what the saved days add up to.",
   },
 ];
 

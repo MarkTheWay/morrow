@@ -1,6 +1,6 @@
 # Morrow
 
-A private-first journal that turns written days into **Good** and **Bad** habits, cautious future possibilities, and optional experiments.
+A private-first journal that turns written days into **Good** and **Bad** habits, patterns across the last three weeks, and optional experiments.
 
 **Live:** https://morrow.sevendaystudio.workers.dev
 
@@ -11,8 +11,8 @@ Morrow is a local-first web app. The journal lives in the browser, not in an acc
 - **Write freely.** One page per local day, opened by a rotating prompt. Vent, list, or tell the story.
 - **Read the day.** The AI separates described behaviour into Good and Bad habits. Every habit keeps the sentence that produced it. A misread can be dropped with **Not this** and restored with **Undo**.
 - **Save without closing.** Saving marks the reading; the page stays editable until midnight.
-- **See the future.** A seven-part radar (Health, Energy, Mind, Money, Work, Relationships, Home) built from saved reading days.
-- **Read cautious scenarios.** Each confirmed habit can show one general possibility about what a repeated pattern could make easier or harder, with a limit line. Never a diagnosis, a personal prediction, or a promise.
+- **Explore Patterns.** A seven-part radar (Health, Energy, Mind, Money, Work, Relationships, Home) built from saved reading days.
+- **Trace a pattern.** Open an area to see the habits you recorded, how many reading days included each one and the sentences behind them. You can compare a recorded rate with a weekly target you choose.
 - **Choose an optional experiment.** A Bad habit can offer one small experiment from a fixed safe list. It becomes the person's chosen note and can be released at any time.
 - **Review the record.** History tells the last three weeks as a story. Calendar shows gaps as silence, not failure.
 - **Keep control.** JSON and Markdown export, typed-confirmation delete, no analytics, no account, no sync.

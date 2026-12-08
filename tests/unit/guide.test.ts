@@ -14,13 +14,13 @@ describe("the walkthrough script", () => {
   it("does not promise an outcome or give medical advice", () => {
     const copy = GUIDE_STEPS.map((step) => `${step.title} ${step.body}`).join(" ");
     expect(copy).not.toMatch(/\b(?:diagnos\w*|disease\w*|calorie\w*|weight|diet\w*|medicine|medication|therapy|guarantee\w*)\b/i);
-    expect(copy).not.toMatch(/\bwill\b/i);
+    expect(copy).not.toMatch(/\b(?:will|future|predict\w*|forecast\w*)\b/i);
   });
 
   it("starts at Today and points at real screens", () => {
     expect(GUIDE_STEPS[0].route).toBe("/today");
     const routes = GUIDE_STEPS.flatMap((step) => (step.route ? [step.route] : []));
-    expect(routes).toContain("/future");
+    expect(routes).toContain("/patterns");
     for (const step of GUIDE_STEPS) {
       if (step.target) expect(step.target.startsWith(".")).toBe(true);
     }

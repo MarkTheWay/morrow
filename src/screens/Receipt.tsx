@@ -142,7 +142,7 @@ export function Receipt({ date }: { date: string }) {
 
           <p className="receipt__note">
             Two lanes, one day. A habit is an occurrence in your own words, counted against the days Morrow could read.
-            Nothing here predicts a lifespan, a diagnosis or an outcome.
+            Each habit comes from a sentence in this entry.
           </p>
           <footer className="receipt__foot">
             <span>Stored in this browser</span>

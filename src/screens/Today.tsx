@@ -121,8 +121,8 @@ function ClosedDay({
         <a className="btn btn--primary" href={`${base}/receipt/${date}`}>
           Open the receipt
         </a>
-        <a className="btn btn--secondary" href={`${base}/future`}>
-          The future
+        <a className="btn btn--secondary" href={`${base}/patterns`}>
+          Patterns
         </a>
         {entry.safetySaved ? (
           <a className="btn btn--ghost" href={`${base}/safety?mode=high&date=${date}`}>
@@ -464,8 +464,8 @@ export function Today({ date }: { date: string }) {
       active="today"
       crumbs="Today"
       actions={
-        <a className="link link--quiet" href={`${base}/future`}>
-          The future
+        <a className="link link--quiet" href={`${base}/patterns`}>
+          Patterns
         </a>
       }
     >
@@ -489,14 +489,14 @@ export function Today({ date }: { date: string }) {
         {data.safety.futurePaused ? (
           <Banner
             tone="clay"
-            title="The future is paused."
+            title="Patterns are paused."
             actions={
               <a className="btn btn--secondary btn--sm" href={`${base}/safety`}>
                 Open support
               </a>
             }
           >
-            You can keep writing. The future will wait until you choose to resume it.
+            You can keep writing. Resume Patterns whenever you’re ready.
           </Banner>
         ) : null}
         {storageError ? (
@@ -645,7 +645,7 @@ export function Today({ date }: { date: string }) {
             focus={focus}
             evidence={focusEvidence}
             onRelease={letGoFromNote}
-            futureHref={`${base}/future`}
+            futureHref={`${base}/patterns`}
             todayUnsaved={phase === "ready" && !readingSaved}
           />
         ) : null}
@@ -663,8 +663,8 @@ export function Today({ date }: { date: string }) {
                 <span className="mono faint">
                   {kept.length} habit{kept.length === 1 ? "" : "s"} kept
                 </span>
-                <a className="link link--quiet" href={`${base}/future`}>
-                  The possible shape
+                <a className="link link--quiet" href={`${base}/patterns`}>
+                  View patterns
                 </a>
               </div>
             </div>
@@ -712,8 +712,8 @@ export function Today({ date }: { date: string }) {
                     </span>
                   </div>
                   <div className="cluster today-save__actions">
-                    <a className="btn btn--primary" href={`${base}/future`}>
-                      See the future
+                    <a className="btn btn--primary" href={`${base}/patterns`}>
+                      View patterns
                     </a>
                     <button className="btn btn--secondary" type="button" onClick={editPage}>
                       Edit the page

@@ -176,8 +176,18 @@ export function buildScenarios(habits: HabitEvidence[]): ScenarioView[] {
   const seen = new Set<string>();
   for (const habit of habits) {
     if (!habit.enoughEvidence) continue;
-    for (const def of SCENARIOS) {
-      if (!matches(def, habit)) continue;
+    if (!habit.observations.length) continue;
+    const matched = SCENARIOS.filter((def) => matches(def, habit));
+    if (!matched.length && habit.polarity === "bad" && habit.domains.length) {
+      const experiment = ideaForHabit(habit.habit, habit.label, habit.observations[0].quote);
+      if (experiment) out.push({
+        id: `habit|${habit.habit}`, domain: habit.domains[0], title: habit.label,
+        possibility: "", limit: "", polarity: habit.polarity, habit: habit.habit,
+        label: habit.label, unit: habit.unit, happenedDays: habit.happenedDays,
+        readingDays: habit.observedDays, observations: habit.observations, experiment,
+      });
+    }
+    for (const def of matched) {
       const key = `${def.id}|${habit.habit}`;
       if (seen.has(key)) continue;
       seen.add(key);

@@ -116,8 +116,8 @@ test("the walkthrough explains the loop and can be replayed", async ({ page }) =
   for (let step = 0; step < 5; step += 1) {
     await guide.getByRole("button", { name: "Next", exact: true }).click();
   }
-  await expect(page).toHaveURL(/#\/future$/);
-  await expect(guide).toContainText(/future is a picture, not a score/i);
+  await expect(page).toHaveURL(/#\/patterns$/);
+  await expect(guide).toContainText(/explore your patterns/i);
   await expect(guide).toContainText(/6 \/ 9/);
   expect(await page.locator(".app-shell").getAttribute("inert")).not.toBeNull();
 
@@ -125,9 +125,9 @@ test("the walkthrough explains the loop and can be replayed", async ({ page }) =
   await expect(page).toHaveURL(/#\/today$/);
   await expect(guide).toContainText(/you stay in control/i);
   await guide.getByRole("button", { name: "Next", exact: true }).click();
-  await expect(page).toHaveURL(/#\/future$/);
+  await expect(page).toHaveURL(/#\/patterns$/);
   await guide.getByRole("button", { name: "Next", exact: true }).click();
-  await expect(guide).toContainText(/a pattern can point ahead/i);
+  await expect(guide).toContainText(/look back at your words/i);
 
   await guide.getByRole("button", { name: "Skip", exact: true }).click();
   await expect(guide).toHaveCount(0);
@@ -157,7 +157,7 @@ test("the walkthrough fits a phone", async ({ page }) => {
   await guide.getByRole("button", { name: "Skip", exact: true }).click();
 });
 
-test("the daily loop: write, read, save, future, history, calendar, export, support", async ({ page }) => {
+test("the daily loop: write, read, save, patterns, history, calendar, export, support", async ({ page }) => {
   await mockAi(page);
   await beginJournal(page);
   await goto(page, "/");
@@ -189,20 +189,20 @@ test("the daily loop: write, read, save, future, history, calendar, export, supp
   await expect(page.locator(".today-save.is-complete")).toContainText(/reading saved at/i);
   await expect(page).toHaveURL(/#\/today$/);
   await expect(page.locator(".bracket")).toContainText("Morning walk");
-  await expect(page.locator(".bracket__caption")).toContainText(/not a verdict/i);
+  await expect(page.locator(".bracket__caption")).toContainText(/3 good and no bad/i);
 
   await page.getByRole("button", { name: /edit the page/i }).click();
   await expect(page.getByLabel(/today's entry/i)).toHaveValue(ENTRY);
   await page.getByRole("button", { name: /read the day/i }).click();
   await expect(page.getByRole("button", { name: /save this reading/i })).toBeVisible();
 
-  await goto(page, "/#/future");
-  await expect(page.getByRole("heading", { name: "Where the days could lead.", exact: true })).toBeVisible();
+  await goto(page, "/#/patterns");
+  await expect(page.getByRole("heading", { name: "Patterns in your days.", exact: true })).toBeVisible();
   await expect(page.locator(".domain-node")).toHaveCount(7);
   await page.getByRole("button", { name: /^Health:/ }).click();
   await expect(page.locator(".domain-detail")).toContainText("Health");
-  await expect(page.locator(".domain-detail")).toContainText(/horizon opens/i);
-  await expect(page.locator(".domain-detail")).toContainText(/not a direction/i);
+  await expect(page.locator(".domain-detail")).toContainText(/at least three saved reading days/i);
+  await expect(page.locator(".domain-detail")).not.toContainText(/months? ahead/i);
 
   await goto(page, "/#/history");
   await expect(page.getByRole("heading", { name: "History.", exact: true })).toBeVisible();
@@ -222,26 +222,27 @@ test("the daily loop: write, read, save, future, history, calendar, export, supp
   await expect(page.getByText(/reading saved at/i)).toBeVisible();
 
   const realJournal = await page.evaluate(() => localStorage.getItem("morrow.v1"));
-  await goto(page, "/#/sample/future");
+  await goto(page, "/#/sample/patterns");
   await expect(page.getByText(/sample days\. this is not your journal/i)).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Where the days could lead.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Patterns in your days.", exact: true })).toBeVisible();
   await expect(page.locator(".domain-node")).toHaveCount(7);
-  await expect(page.locator(".domain-detail")).toContainText(/not promises/i);
+  await expect(page.locator(".domain-detail")).toContainText(/reading days with any habit in this area/i);
   await expect(page.locator(".scenario-card").first()).toBeVisible();
-  await expect(page.locator(".scenario-block")).toContainText(/a possibility, not a prediction/i);
-  await expect(page.locator(".scenario-block")).toContainText(/can make|can leave|can give|can keep|can crowd|can affect/i);
+  await expect(page.locator(".scenario-block")).toContainText(/from saved readings/i);
+  await expect(page.locator(".scenario-card__possibility").first()).toHaveText(/^“.+”$/s);
   await page.getByRole("button", { name: /^Mind:/ }).click();
   const scrollingCard = page.locator(".scenario-card").filter({ hasText: "Scrolling" });
   await scrollingCard.getByRole("button", { name: "Let it go: Scrolling", exact: true }).click();
   await expect(page.locator(".focus-note")).toHaveCount(0);
   await scrollingCard.getByRole("button", { name: "Try this: Scrolling", exact: true }).click();
-  await expect(page.locator(".focus-note__title")).toContainText("Choose a time to put the screen away");
+  await expect(page.locator(".focus-note__title")).toContainText("Put the phone aside and read a page of a book");
   await page.locator(".focus-note").getByRole("button", { name: "Let it go: Scrolling", exact: true }).click();
   await expect(page.locator(".focus-note")).toHaveCount(0);
   await page.locator(".what-if > summary").click();
-  await expect(page.getByRole("heading", { name: "Change one line.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Compare your target.", exact: true })).toBeVisible();
   await expect(page.locator(".fork-field")).toBeVisible();
-  await expect(page.locator(".fork-caveat")).toContainText(/arithmetic, not prophecy/i);
+  await expect(page.locator("body")).not.toContainText(/\bfutures?\b|forecast|prediction|days a year|months? ahead/i);
+  await expect(page.locator(".fork-caveat")).toContainText(/how the rates compare/i);
   await page.getByRole("link", { name: "Today", exact: true }).click();
   await expect(page).toHaveURL(/#\/sample\/today$/);
   const afterSample = await page.evaluate(() => localStorage.getItem("morrow.v1"));
@@ -289,6 +290,17 @@ test("the on-device fallback carries the loop when the AI route fails", async ({
   await expect(page.getByRole("button", { name: /save this reading/i })).toBeVisible();
 });
 
+test("a smoking break gets a selectable replacement", async ({ page }) => {
+  await page.route("**/api/ai/chat/completions", route => route.fulfill({ status: 503, json: {} }));
+  await beginJournal(page);
+  await page.getByLabel(/today's entry/i).fill("I smoked a cigarette after lunch.");
+  await page.getByRole("button", { name: /read the day/i }).click();
+  await expect(page.locator(".habit-row__idea-text")).toContainText("fruit after your meal");
+  await page.getByRole("button", { name: "Work on this: Smoking", exact: true }).click();
+  await page.reload();
+  await expect(page.locator(".focus-note__title")).toContainText("fruit after your meal");
+});
+
 test("one experiment becomes a note, survives a reload and can be let go", async ({ page }) => {
   await page.route("**/api/ai/chat/completions", (route) =>
     route.fulfill({
@@ -307,7 +319,7 @@ test("one experiment becomes a note, survives a reload and can be let go", async
 
   const note = page.locator(".focus-note");
   await expect(note).toBeVisible();
-  await expect(note.locator(".focus-note__title")).toContainText("Choose a time to put the screen away");
+  await expect(note.locator(".focus-note__title")).toContainText("Put the phone aside and read a page of a book");
   await expect(note.locator(".focus-note__from")).toContainText(/same time|for that time|not advice/i);
   await expect(note.locator(".focus-note__evidence")).toContainText(/no reading day since you chose this/i);
   await expect(note.locator(".focus-note__pending")).toContainText(/not saved yet/i);
@@ -325,9 +337,9 @@ test("one experiment becomes a note, survives a reload and can be let go", async
 
   await page.reload();
   await page.waitForSelector('body[data-morrow-ready="true"]', { timeout: 8000 });
-  await expect(page.locator(".focus-note__title")).toContainText("Choose a time to put the screen away");
+  await expect(page.locator(".focus-note__title")).toContainText("Put the phone aside and read a page of a book");
 
-  await goto(page, "/#/future");
+  await goto(page, "/#/patterns");
   await expect(page.locator(".focus-note__evidence")).toContainText(/named Scrolling on the only reading day/i);
   await page.locator(".focus-note").getByRole("button", { name: "Let it go: Scrolling", exact: true }).click();
   await expect(page.locator(".focus-note")).toHaveCount(0);
@@ -376,13 +388,13 @@ test("a phone is not an afterthought", async ({ page }) => {
   );
   expect(welcomeOverflow).toBeLessThanOrEqual(1);
 
-  await goto(page, "/#/sample/future");
-  await expect(page.getByRole("heading", { name: "Where the days could lead.", exact: true })).toBeVisible();
+  await goto(page, "/#/sample/patterns");
+  await expect(page.getByRole("heading", { name: "Patterns in your days.", exact: true })).toBeVisible();
   await expect(page.locator(".domain-field")).toBeVisible();
-  const futureOverflow = await page.evaluate(
+  const patternsOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );
-  expect(futureOverflow).toBeLessThanOrEqual(1);
+  expect(patternsOverflow).toBeLessThanOrEqual(1);
 
   await goto(page, "/#/sample/history");
   await expect(page.getByRole("heading", { name: "History.", exact: true })).toBeVisible();

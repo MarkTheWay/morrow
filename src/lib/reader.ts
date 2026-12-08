@@ -78,7 +78,8 @@ const RULES: Rule[] = [
     key: "smoking",
     label: "Smoking",
     polarity: "bad",
-    pattern: /\b(?:smoked|smoking|cigarettes?|vaped|vaping|nicotine)\b/i,
+    pattern: /\b(?:smoke|smoked|smoking|cigarettes?|vape|vaped|vaping|nicotine)\b/i,
+    skip: /\b(?:quit|stopped|avoided|no|without|didn['’]?t|did not|don['’]?t)\s+(?:a |any )?(?:smok\w*|cigarettes?|vap\w*|nicotine)\b|\b(?:smoke|nicotine)[- ]free\b/i,
   },
   {
     key: "scrolling",

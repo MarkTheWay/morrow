@@ -24,12 +24,12 @@ export function Plans() {
     access.status === "trial"
       ? `${access.trialDaysLeft} day${access.trialDaysLeft === 1 ? "" : "s"} left in the trial. No card.`
       : access.status === "grace"
-        ? "The trial ended before the evidence arrived. The what-if stays open until 30 days after sign-up."
+        ? "The trial ended before the evidence arrived. The rate comparison stays open until 30 days after sign-up."
         : access.status === "subscribed"
             ? `Your ${active?.plan === "monthly" ? "monthly" : "annual"} demo plan is active.`
             : access.status === "onboarding"
               ? "Start a journal to begin the seven days."
-              : "The what-if is part of the paid journal. The rest stays free.";
+              : "The rate comparison is part of the paid journal. The rest stays free.";
 
   function activate(plan: PlanId) {
     if (sample) {
@@ -39,7 +39,7 @@ export function Plans() {
     setSubscription(createDemoSubscription(plan));
     logEvent("info", "subscription.activated.demo", plan);
     setConfirming(null);
-    navigate("/future");
+    navigate("/patterns");
   }
 
   return (
@@ -68,7 +68,7 @@ export function Plans() {
           </div>
           <h1 style={{ marginTop: 14 }}>The journal stays yours.</h1>
           <p>
-            Writing, your calendar, history and export stay free. The what-if and seven-day tests are the
+            Writing, your calendar, history and export stay free. The rate comparison and seven-day tests are the
             paid part. No card was needed to start, and no card is needed to keep writing.
           </p>
         </div>
@@ -94,7 +94,7 @@ export function Plans() {
           <div className="plan-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
             <h2 id="confirm-title">Activate the {confirming === "monthly" ? "monthly" : "annual"} demo?</h2>
             <p>
-              No card. No payment. This only switches the access rule so the what-if opens in this browser. You can
+              No card. No payment. This only switches the access rule so the rate comparison opens in this browser. You can
               cancel it in Settings.
             </p>
             <div className="cluster">
@@ -121,7 +121,7 @@ export function Plans() {
               Billed monthly in the real product. This build uses a demo checkout; no payment is taken.
             </p>
             <ul className="plan__features">
-              <li>The what-if, after seven days</li>
+              <li>The rate comparison, after seven days</li>
               <li>One habit, two rates, one year</li>
               <li>Seven-day tests</li>
               <li>Everything in the free journal</li>
@@ -152,7 +152,7 @@ export function Plans() {
               One payment for a year. In the real product this renews yearly until cancelled. This build is a demo.
             </p>
             <ul className="plan__features">
-              <li>The what-if, after seven days</li>
+              <li>The rate comparison, after seven days</li>
               <li>One habit, two rates, one year</li>
               <li>Seven-day tests</li>
               <li>Everything in the free journal</li>
@@ -197,7 +197,7 @@ export function Plans() {
               <p>
                 {access.status === "trial"
                   ? `${access.trialDaysLeft} days left in the trial. No card. After it ends, your history stays readable and exportable.`
-                  : "Writing, calendar, history and export stay free. The what-if waits until you choose a plan."}
+                  : "Writing, calendar, history and export stay free. The rate comparison waits until you choose a plan."}
               </p>
               <a className="link link--quiet" href={`${base}/today`}>
                 Keep writing for free

@@ -78,7 +78,7 @@ export function FocusNote({
       </p>
       {futureHref ? (
         <a className="focus-note__link" href={futureHref}>
-          See the possible shape
+          View patterns
           <span aria-hidden="true"> →</span>
         </a>
       ) : null}

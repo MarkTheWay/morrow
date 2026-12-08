@@ -35,11 +35,11 @@ export function Bracket({ proposals }: { proposals: Proposal[] }) {
   const bad = proposals.filter((proposal) => proposal.polarity === "bad");
   const caption =
     good.length && bad.length
-      ? `${good.length} good and ${bad.length} bad. Both pull. This is not a verdict, and it is not a forecast.`
+      ? `${good.length} good and ${bad.length} bad. Both appear in this reading.`
       : good.length
-        ? `${good.length} good and no bad. That is not a verdict, and it is not a forecast.`
+        ? `${good.length} good and no bad.`
         : bad.length
-          ? `${bad.length} bad and no good. That is not a verdict, and it is not a forecast.`
+          ? `${bad.length} bad and no good.`
           : "No habit was named. A day without a habit is still a written day.";
   return (
     <figure className="bracket">

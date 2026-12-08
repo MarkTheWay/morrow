@@ -5,7 +5,7 @@ import { RollingNumber } from "./RollingNumber";
 import { addDays } from "../lib/dates";
 import { getEntitlement } from "../lib/entitlement";
 import { getEvidence, perWeek, readingDates, type HabitEvidence } from "../lib/frequency";
-import { forkValue, tradeValidTarget } from "../lib/trade";
+import { tradeValidTarget } from "../lib/trade";
 import { computeTestOutcome, testProgress } from "../lib/test";
 import { ageFromBirthYear } from "../lib/projection";
 import { addTest, updateTest, useMorrow } from "../state/store";
@@ -137,10 +137,7 @@ function TestList({
   );
 }
 
-/**
- * The optional "what if": one habit, two rates, the same year. It is kept
- * behind the seven-day and plan gates, and it is arithmetic, not prophecy.
- */
+/** Compare the observed rate with a user-selected weekly target. */
 export function WhatIf({ base, sample }: { base: string; sample: boolean }) {
   const { data } = useMorrow();
   const today = useToday();
@@ -161,7 +158,6 @@ export function WhatIf({ base, sample }: { base: string; sample: boolean }) {
 
   const habit = eligible.find((item) => item.habit === selectedHabit) ?? eligible[0];
   const target = habit ? (targets[habit.habit] ?? defaultTarget(habit)) : 0;
-  const fork = habit ? forkValue(habit, target, 365) : null;
   const activeTest = data.tests.find((test) => test.status === "active") ?? null;
 
   function chooseHabit(key: string) {
@@ -206,11 +202,10 @@ export function WhatIf({ base, sample }: { base: string; sample: boolean }) {
   if (!gateOpen) {
     return (
       <div className="not-enough">
-        <span className="eyebrow">What if · not yet</span>
+        <span className="eyebrow">Rate comparison · not yet</span>
         <h2 className="section-title">Seven days first.</h2>
         <p className="lede">
-          The what-if appears after seven calendar days, so the arithmetic has something honest to stand on. You have
-          woven {woven} of {GATE_DAYS}. A blank day does not reset the count.
+          Rate comparison opens after seven calendar days. You’re on day {woven} of {GATE_DAYS}. A blank day does not reset the count.
         </p>
         <div className="cluster">
           <a className="btn btn--primary" href={`${base}/today`}>
@@ -227,11 +222,10 @@ export function WhatIf({ base, sample }: { base: string; sample: boolean }) {
   if (pastFutureBoundary) {
     return (
       <div className="not-enough">
-        <span className="eyebrow">What if · a product boundary</span>
-        <h2 className="section-title">A boundary, not a forecast.</h2>
+        <span className="eyebrow">Rate comparison · a product boundary</span>
+        <h2 className="section-title">Rate comparison is unavailable.</h2>
         <p className="lede">
-          The what-if stops at sixty. That is a product boundary, not a statement about your health or how long you
-          will live. The writing, the history and the calendar stay open.
+          The rate comparison is available below age 60. You can still write and explore your patterns, history and calendar.
         </p>
         <div className="cluster">
           <a className="btn btn--primary" href={`${base}/history`}>
@@ -250,7 +244,7 @@ export function WhatIf({ base, sample }: { base: string; sample: boolean }) {
       <div className="now-block">
         <Banner
           tone="quiet"
-          title="The what-if is part of the paid journal."
+          title="The rate comparison is part of the paid journal."
           actions={
             <a className="btn btn--primary btn--sm" href={`${base}/plans`}>
               See plans
@@ -263,13 +257,13 @@ export function WhatIf({ base, sample }: { base: string; sample: boolean }) {
     );
   }
 
-  if (eligible.length === 0 || !habit || !fork) {
+  if (eligible.length === 0 || !habit) {
     return (
       <div className="not-enough">
-        <span className="eyebrow">What if · not yet</span>
+        <span className="eyebrow">Rate comparison · not yet</span>
         <h2 className="section-title">Not enough evidence yet.</h2>
         <p className="lede">
-          You have {evidence.readingDays} day{evidence.readingDays === 1 ? "" : "s"} with a reading. A what-if needs at
+          You have {evidence.readingDays} day{evidence.readingDays === 1 ? "" : "s"} with a reading. A comparison needs at
           least five reading days, two weeks, and one habit seen twice. That is a floor, not a judgment.
         </p>
         <div className="cluster">
@@ -299,11 +293,10 @@ export function WhatIf({ base, sample }: { base: string; sample: boolean }) {
 
       <div className="fork-intro">
         <div>
-          <span className="eyebrow">Two futures · one habit</span>
-          <h2 className="section-title">Change one line.</h2>
+          <span className="eyebrow">One habit · two rates</span>
+          <h2 className="section-title">Compare your target.</h2>
           <p className="lede">
-            The last three weeks repeated across a year, then the same year with this habit at a different rate.
-            Everything else stays where the days left it.
+            Choose a weekly target and compare it with how often you recorded this habit in the last three weeks.
           </p>
         </div>
         <Confidence value={habit.confidence} />
@@ -339,57 +332,52 @@ export function WhatIf({ base, sample }: { base: string; sample: boolean }) {
             aria-describedby="fork-target-help"
           />
           <span className="field__help" id="fork-target-help">
-            Whole or half days. As written: {perWeek(habit.rate).toFixed(1)} a week.
+            Whole or half days. Recorded: {perWeek(habit.rate).toFixed(1)} a week.
           </span>
         </label>
       </div>
 
       <div className="fork-cards">
         <div className="fork-card fork-card--now">
-          <span className="eyebrow">As written</span>
+          <span className="eyebrow">Recorded</span>
           <span className="fork-card__rate">{perWeek(habit.rate).toFixed(1)} days a week</span>
           <div className="fork-card__value">
-            <RollingNumber value={fork.currentDays} places={3} />
-            <span>days a year</span>
+            <RollingNumber value={habit.rate * 100} places={3} />
+            <span>%</span>
           </div>
-          <p>The last three weeks, repeated for a year. No improvement, no correction.</p>
+          <p>Share of saved reading days with this habit.</p>
         </div>
         <div className="fork-card fork-card--changed">
-          <span className="eyebrow">With this change</span>
+          <span className="eyebrow">Your target</span>
           <span className="fork-card__rate">{target.toFixed(1)} days a week</span>
           <div className="fork-card__value">
-            <RollingNumber value={fork.changedDays} places={3} />
-            <span>days a year</span>
+            <RollingNumber value={(target / 7) * 100} places={3} />
+            <span>%</span>
           </div>
-          <p>
-            {Math.round(fork.deltaDays) > 0 ? "+" : ""}
-            {Math.round(fork.deltaDays)} day{Math.abs(Math.round(fork.deltaDays)) === 1 ? "" : "s"} a year against the
-            line above.
-          </p>
+          <p>Share of a seven-day week you selected.</p>
         </div>
       </div>
 
       <ForkField
-        observed={evidence.window.map((date) => habit.observations.some((obs) => obs.date === date))}
+        observed={habit.rate}
         target={target}
         habitLabel={habit.label}
       />
 
       <p className="fork-field__legend">
         <span>
-          <i className="legend-mark" /> as written
+          <i className="legend-mark" /> recorded
         </span>
         <span>
-          <i className="legend-mark legend-mark--changed" /> with this change
+          <i className="legend-mark legend-mark--changed" /> target
         </span>
         <span>Drag the seam, or use the arrow keys.</span>
       </p>
 
       <div className="fork-caveat">
-        <strong>This is arithmetic, not prophecy.</strong>
+        <strong>How the rates compare</strong>
         <p>
-          Every other habit is held constant. Morrow cannot know what this change displaces, what the next three weeks
-          hold, or what your body will do. The number is a description of a rate, not a promise about a life.
+          You mentioned this habit on {habit.happenedDays} of {habit.observedDays} reading days. The slider sets your own target. Moving it leaves your journal unchanged.
         </p>
       </div>
 

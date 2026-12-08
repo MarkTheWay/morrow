@@ -33,7 +33,7 @@ function writtenDays(count: number) {
 }
 
 describe("the domain radar", () => {
-  it("draws the current and potential shape from good, bad and bad-only days", () => {
+  it("counts days with good habits and days with any habit", () => {
     const data = appData({
       entries: writtenDays(4),
       observations: [
@@ -49,8 +49,8 @@ describe("the domain radar", () => {
     expect(health.badDays).toBe(2);
     expect(health.activeDays).toBe(4);
     expect(health.badOnlyDays).toBe(2);
-    expect(health.currentShare).toBeCloseTo(0.5, 6);
-    expect(health.potentialShare).toBeCloseTo(1, 6);
+    expect(health.goodShare).toBeCloseTo(0.5, 6);
+    expect(health.activeShare).toBeCloseTo(1, 6);
   });
 
   it("does not double-count a day that held both a good and a bad habit", () => {
@@ -65,8 +65,8 @@ describe("the domain radar", () => {
     const health = healthFor(data);
     expect(health.activeDays).toBe(1);
     expect(health.badOnlyDays).toBe(0);
-    expect(health.currentShare).toBeCloseTo(0.25, 6);
-    expect(health.potentialShare).toBeCloseTo(0.25, 6);
+    expect(health.goodShare).toBeCloseTo(0.25, 6);
+    expect(health.activeShare).toBeCloseTo(0.25, 6);
   });
 
   it("waits for three reading days before drawing a shape", () => {
@@ -79,8 +79,8 @@ describe("the domain radar", () => {
     });
 
     const health = healthFor(data);
-    expect(health.currentShare).toBeNull();
-    expect(health.potentialShare).toBeNull();
+    expect(health.goodShare).toBeNull();
+    expect(health.activeShare).toBeNull();
     expect(health.direction).toBe("quiet");
   });
 
@@ -89,8 +89,8 @@ describe("the domain radar", () => {
     const views = buildDomainViews(getEvidence(data, TODAY));
     const home = views.find((domain) => domain.id === "home")!;
 
-    expect(home.currentShare).toBeNull();
-    expect(home.potentialShare).toBeNull();
+    expect(home.goodShare).toBeNull();
+    expect(home.activeShare).toBeNull();
     expect(home.habits).toEqual([]);
   });
 });

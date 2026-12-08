@@ -3,7 +3,7 @@ import type { Proposal } from "./types";
 /**
  * An idea is not an extracted habit. It is one small, optional alternative
  * that fits the same time as the bad habit. The app keeps a short list of
- * optional reflection prompts, so no model can invent a habit or a medical claim.
+ * replacement activities, so no model can invent a habit or a medical claim.
  *
  * The quote under the idea stays in the person's words. The idea is marked
  * as an idea, never advice, and only the person can choose it.
@@ -33,45 +33,63 @@ const LATE = new RegExp(
 /**
  * The safe set. A key or a clear label may name the same habit. The answer is
  * one small optional experiment for the same time, never an action the person
- * must adopt. An unclear bad habit gets no idea: the app does not force one.
+ * must adopt. Unfamiliar habits get a brief pause to notice the trigger.
  */
 export function ideaForHabit(habit: string, habitLabel: string, quote: string): string {
   const key = habit.trim().toLowerCase();
-  const text = habitLabel.trim().toLowerCase();
+  const text = key.replace(/[_-]/g, " ") + " " + habitLabel.trim().toLowerCase();
+  if (UNSAFE_IDEA.test(text)) return "";
   const late = LATE.test(quote);
 
-  if (/^smok|^vap|^nicotine/.test(key) || /\b(?:smoked|smoking|cigarettes?|vaped|vaping|nicotine)\b/.test(text)) {
-    return "";
+  if (/^smok|^vap|^nicotine/.test(key) || /\b(?:smoke|smoked|smoking|cigarettes?|vape|vaped|vaping|nicotine|tobacco)\b/.test(text)) {
+    return /after (?:breakfast|lunch|dinner|a meal)/i.test(quote)
+      ? "Enjoy a piece of fruit after your meal instead of a smoke"
+      : "Swap a smoking break for a short walk with a piece of fruit";
   }
-  if (/^scroll|^doomscroll|^phone|^screen/.test(key) || /\b(?:scrolled|scrolling|doomscroll|on my phone|on the phone)\b/.test(text)) {
-    return late ? "Choose a time to put the screen away" : "Choose where to keep the phone during focus time";
+  if (/^scroll|^doomscroll|^phone|^screen/.test(key) || /\b(?:scrolled|scrolling|doomscrolling|doomscroll|social media|tiktok|instagram|on my phone|on the phone)\b/.test(text)) {
+    return late ? "Put the phone aside and read a page of a book" : "Put the phone down and take a short walk";
   }
   if (/^gaming|^game|^video_game/.test(key) || /\b(?:gaming|gamed|video games?|console)\b/.test(text)) {
-    return late ? "Choose a time to stop gaming" : "Choose a stopping point before you start";
+    return late ? "Swap the last round for a quiet song before bed" : "Swap one round for a quick stretch";
   }
   if (
     /^late_night|^late_sleep|^slept|^stayed_up|^insomnia/.test(key) ||
     /\b(?:slept at|stayed up|late night|insomnia)\b/.test(text)
   ) {
-    return "Choose a time to wind down";
+    return "Dim the lights and read a few pages before bed";
   }
   if (/^drink|^alcohol|^beer|^wine/.test(key) || /\b(?:drank|drinking|beers?|wine|whisk(?:y|ey)|vodka|cocktails?)\b/.test(text)) {
-    return "Pause and choose what you want to drink";
+    return "Try sparkling water with lime";
   }
   if (
-    /^skip|^missed|^no_movement|^no_exercise/.test(key) ||
+    /^(?:skipped|missed|no)_(?:movement|exercise|gym|workout|run|walk)/.test(key) ||
     /\b(?:skipped|missed)\s+(?:the\s+)?(?:gym|workout|walk|run)\b/.test(text)
   ) {
-    return "Choose a small movement that feels manageable";
+    return "Take a short walk around the block";
   }
   if (/^procrast|^putting|^put_/.test(key) || /\b(?:procrastinat|putting (?:it|things) off)\b/.test(text)) {
-    return "Choose one small next step";
+    return "Set a two-minute timer and start the first step";
   }
   if (/^working_late|^worked_late|^work_late|^late_work/.test(key) || /\b(?:worked late|working late|stayed late|late at (?:the )?(?:office|work))\b/.test(text)) {
-    return "Choose a time to pause work";
+    return "Write down tomorrow’s first task and close your laptop";
   }
 
-  return "";
+  if (/\b(?:argu\w*|yell\w*|shout\w*|snapp\w*|interrupt\w*)\b/.test(text)) {
+    return "Pause and ask one question before replying";
+  }
+  if (/\b(?:overspend\w*|overspent|impulse|shopping|splurg\w*)\b/.test(text)) {
+    return "Save the item to a wish list and revisit it tomorrow";
+  }
+  if (/\b(?:clutter|mess|chores|dishes)\b/.test(text)) {
+    return "Put away three things before leaving the room";
+  }
+  if (/\b(?:ruminat\w*|overthink\w*|worry\w*)\b/.test(text)) {
+    return "Write down the thought and one thing you can do now";
+  }
+  if (/\b(?:television|tv|netflix|binge watching|videos)\b/.test(text)) {
+    return "Swap the next episode for a chapter of a book";
+  }
+  return "Pause and write one line about what you need in that moment";
 }
 
 /**

@@ -49,7 +49,7 @@ export function buildMarkdownExport(data: AppData): string {
     lines.push("The idea is a suggestion for that time, not advice.", "");
     lines.push(`Chosen ${formatLongDate(data.focus.startDate)}.`, "");
   }
-  lines.push("---", "Morrow is not medical care. This export is a description of your own words, not a diagnosis or a prediction.");
+  lines.push("---", "Morrow is not medical care. This export summarizes your journal entries.");
   return lines.join("\n");
 }
 

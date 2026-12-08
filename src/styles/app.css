@@ -1251,7 +1251,7 @@
 
 .fork-field__ticks {
   display: grid;
-  grid-template-columns: repeat(26, minmax(0, 1fr));
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 5px;
   align-content: space-between;
   width: 100%;

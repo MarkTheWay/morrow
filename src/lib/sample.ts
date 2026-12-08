@@ -215,7 +215,7 @@ export function makeSampleData(today = todayKey()): AppData {
   data.focus = {
     habit: "scrolling",
     label: "Scrolling",
-    replacement: "Choose a time to put the screen away",
+    replacement: "Put the phone aside and read a page of a book",
     startDate: focusStart,
     createdAt: new Date(`${focusStart}T19:00:00`).toISOString(),
     sample: true,

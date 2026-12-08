@@ -5,7 +5,7 @@ const SCREENS = [
   ["welcome", "/#/welcome"],
   ["today", "/#/today"],
   ["history", "/#/history"],
-  ["sample future", "/#/sample/future"],
+  ["sample patterns", "/#/sample/patterns"],
   ["calendar", "/#/calendar"],
   ["settings", "/#/settings"],
   ["plans", "/#/plans"],
@@ -37,7 +37,7 @@ test("the phone layout has no serious accessibility problems", async ({ page }) 
   for (const [name, route] of [
     ["phone welcome", "/#/welcome"],
     ["phone today", "/#/today"],
-    ["phone sample future", "/#/sample/future"],
+    ["phone sample patterns", "/#/sample/patterns"],
     ["phone settings", "/#/settings"],
   ] as const) {
     await goto(page, route);
@@ -57,7 +57,7 @@ test("the dark theme keeps the same contrast and labels", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   for (const [name, route] of [
     ["dark welcome", "/#/welcome"],
-    ["dark sample future", "/#/sample/future"],
+    ["dark sample patterns", "/#/sample/patterns"],
     ["dark calendar", "/#/calendar"],
     ["dark settings", "/#/settings"],
     ["dark safety", "/#/safety?mode=high"],

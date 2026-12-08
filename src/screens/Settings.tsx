@@ -61,7 +61,7 @@ export function Settings() {
     setYouMessage({
       tone: "moss",
       title: "Saved in this browser.",
-      body: year === null ? "The age cap is off; the what-if will show at any age." : "The what-if stops at age 60.",
+      body: year === null ? "The age cap is off; the rate comparison will show at any age." : "The rate comparison stops at age 60.",
     });
     logEvent("info", "profile.saved");
   }
@@ -202,7 +202,7 @@ export function Settings() {
               <div className="setting-row">
                 <div className="setting-row__copy">
                   <strong>Birth year</strong>
-                  <span>Used only to stop the what-if at age 60. Year precision; no birthday is stored.</span>
+                  <span>Used only to stop the rate comparison at age 60. Year precision; no birthday is stored.</span>
                 </div>
                 <div className="setting-row__control">
                   <input
@@ -214,7 +214,7 @@ export function Settings() {
                     aria-label="Birth year"
                     autoComplete="bday-year"
                   />
-                  <span className="field__help">Remove it to show the what-if at any age. The cap is a product boundary, not a health estimate.</span>
+                  <span className="field__help">Remove it to show the rate comparison at any age. The cap is a product boundary, not a health estimate.</span>
                 </div>
               </div>
               <div className="setting-row">
@@ -416,10 +416,10 @@ export function Settings() {
                   </span>
                   <span className="banner__body">
                     {access.status === "trial"
-                      ? "No card. After the trial, writing, the calendar, history and export stay free. The what-if and seven-day tests are the paid part."
+                      ? "No card. After the trial, writing, the calendar, history and export stay free. The rate comparison and seven-day tests are the paid part."
                       : access.status === "subscribed"
                         ? "Demo billing. No card was collected and no payment was taken."
-                        : "Writing, the calendar, history and export stay free. The what-if and seven-day tests are the paid part."}
+                        : "Writing, the calendar, history and export stay free. The rate comparison and seven-day tests are the paid part."}
                   </span>
                 </div>
               </div>

@@ -35,7 +35,7 @@ const CHANGE = [
   {
     word: "Change",
     heading: "One habit at a time",
-    body: "Preview a single change and hold everything else still. Morrow shows the arithmetic, then names what it cannot know.",
+    body: "Choose a weekly target for one habit and compare it with how often it appeared in your entries.",
   },
   {
     word: "Test",
@@ -44,7 +44,7 @@ const CHANGE = [
   },
 ];
 
-const SURFACES = ["The page", "The reading", "The future", "History", "The what-if"];
+const SURFACES = ["The page", "The reading", "Patterns", "History", "The rate comparison"];
 
 const LOOP_WORDS = LOOP.map((item) => item.word);
 
@@ -52,7 +52,7 @@ const FAQ = [
   {
     question: "Is Morrow therapy?",
     answer:
-      "No. Morrow is a private journal, not medical care. It never diagnoses, predicts disease, estimates a lifespan, or tells you what your body needs.",
+      "No. Morrow is a private journal, not medical care. It groups the habits you describe and links them to your own words.",
   },
   {
     question: "What does Morrow read?",
@@ -67,7 +67,7 @@ const FAQ = [
   {
     question: "What does the seven-day trial include?",
     answer:
-      "Seven days free, with no card. Writing, the calendar, history and export stay free after the trial. The what-if opens after seven calendar days and stays open until 30 days after sign-up; after that, the what-if and seven-day tests are the paid part.",
+      "Seven days free, with no card. Writing, the calendar, history and export stay free after the trial. The rate comparison opens after seven calendar days and stays open until 30 days after sign-up; after that, the rate comparison and seven-day tests are the paid part.",
   },
   {
     question: "Can I take my journal with me?",
@@ -224,7 +224,7 @@ export function Welcome() {
                 aria-describedby="birth-year-help"
               />
               <span className="field__help" id="birth-year-help">
-                Used only to stop the future at age 60. Year precision; it never estimates health or lifespan.
+                The optional rate comparison is available below age 60. Only the year is stored.
               </span>
             </label>
             <label className="check-row">
@@ -290,13 +290,13 @@ export function Welcome() {
             The journal
           </a>
           <a
-            href="#future"
+            href="#patterns"
             onClick={(event) => {
               event.preventDefault();
-              jump("future");
+              jump("patterns");
             }}
           >
-            Future
+            Patterns
           </a>
           <a
             href="#faq"
@@ -379,13 +379,13 @@ export function Welcome() {
                 The journal
               </a>
               <a
-                href="#future"
+                href="#patterns"
                 onClick={(event) => {
                   event.preventDefault();
-                  go("future");
+                  go("patterns");
                 }}
               >
-                Future
+                Patterns
               </a>
               <a
                 href="#faq"
@@ -474,10 +474,9 @@ export function Welcome() {
           </article>
           <article className="vana-card vana-card--three">
             <span className="vana-card__num">03</span>
-            <h2>See where the days could lead</h2>
+            <h2>Spot patterns in your days</h2>
             <p>
-              Seven parts of a life, drawn from your sentences, with the habits and choices behind them. A possibility,
-              not a forecast.
+              Explore seven parts of your life. See how often each habit appeared and read the lines you wrote about it.
             </p>
           </article>
         </Reveal>
@@ -503,8 +502,7 @@ export function Welcome() {
         </h2>
         <div className="vana-feature__copy">
           <p>
-            A single entry is not a trend. The future fills from days with a reading, and it stays quiet until there
-            is something honest to draw. What you did not write stays silent, and what you did write keeps its source.
+            Patterns draws on the readings you saved over the last three weeks. Days without a reading stay blank. Each habit links back to your own words.
           </p>
           <a className="vana-inline-link" href="#/sample/today">
             Read a sample day
@@ -513,9 +511,9 @@ export function Welcome() {
         </div>
       </section>
 
-      <section className="vana-list vana-list--time" id="future">
+      <section className="vana-list vana-list--time" id="patterns">
         <div className="vana-list__stage">
-          <span className="vana-label vana-list__label">[THE FUTURE]</span>
+          <span className="vana-label vana-list__label">[PATTERNS]</span>
           <SmoothWords words={SURFACES} small />
         </div>
         <Reveal className="vana-benefits vana-benefits--time">
@@ -524,10 +522,9 @@ export function Welcome() {
             <p>A habit counted against the days with a reading, not against a perfect month.</p>
           </article>
           <article>
-            <h3>A pattern can point ahead.</h3>
+            <h3>Every habit has a source.</h3>
             <p>
-              One cautious possibility per confirmed habit, with its source and its limits. Never a prediction about a
-              person.
+              Open a habit to revisit the sentences where you mentioned it.
             </p>
           </article>
           <article>
@@ -552,10 +549,10 @@ export function Welcome() {
         <div className="vana-feature__copy">
           <p>
             Health, energy, mind, money, work, relationships and home, each one built from the habits and sentences
-            you actually wrote. Open one to see 1, 3, 6 and 12 months ahead.
+            you actually wrote. Open any area to see what came up in the last three weeks.
           </p>
-          <a className="vana-inline-link" href="#/sample/future">
-            See the future
+          <a className="vana-inline-link" href="#/sample/patterns">
+            View patterns
             <Icon name="arrow" size={14} />
           </a>
         </div>
@@ -630,7 +627,7 @@ export function Welcome() {
           <div className="vana-footer__column">
             <span>Journal</span>
             <a href="#/sample/today">Today</a>
-            <a href="#/sample/future">Future</a>
+            <a href="#/sample/patterns">Patterns</a>
             <a href="#/sample/calendar">Calendar</a>
           </div>
           <div className="vana-footer__column">

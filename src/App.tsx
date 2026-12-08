@@ -7,7 +7,7 @@ import { useTheme } from "./lib/theme";
 import { deleteEverything, dismissConflict, initStore, reloadFromStorage, useMorrow } from "./state/store";
 import { Welcome } from "./screens/Welcome";
 import { Today } from "./screens/Today";
-import { Future } from "./screens/Future";
+import { Patterns } from "./screens/Patterns";
 import { Receipt } from "./screens/Receipt";
 import { History } from "./screens/History";
 import { Calendar } from "./screens/Calendar";
@@ -89,8 +89,8 @@ function NotFound() {
         <a className="btn btn--primary" href="#/today">
           Today
         </a>
-        <a className="btn btn--secondary" href="#/future">
-          Future
+        <a className="btn btn--secondary" href="#/patterns">
+          Patterns
         </a>
         <a className="btn btn--secondary" href="#/calendar">
           Calendar
@@ -119,7 +119,8 @@ function Screen() {
       "": "Morrow",
       welcome: "Welcome · Morrow",
       today: "Today · Morrow",
-      future: "Future · Morrow",
+      patterns: "Patterns · Morrow",
+      future: "Patterns · Morrow",
       reading: "Today · Morrow",
       receipt: "Receipt · Morrow",
       history: "History · Morrow",
@@ -141,8 +142,8 @@ function Screen() {
     screen = <Welcome />;
   } else if (first === "today") {
     screen = <Today date={second ?? todayKey()} />;
-  } else if (first === "future") {
-    screen = <Future />;
+  } else if (first === "patterns" || first === "future") {
+    screen = <Patterns />;
   } else if (first === "reading") {
     screen = <Today key={second ?? todayKey()} date={second ?? todayKey()} />;
   } else if (first === "receipt") {
@@ -150,7 +151,7 @@ function Screen() {
   } else if (first === "history") {
     screen = <History />;
   } else if (first === "time") {
-    screen = second === "future" ? <Future /> : <History />;
+    screen = second === "patterns" || second === "future" ? <Patterns /> : <History />;
   } else if (first === "calendar") {
     screen = <Calendar />;
   } else if (first === "settings") {

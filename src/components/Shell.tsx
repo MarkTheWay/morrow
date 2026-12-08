@@ -12,7 +12,7 @@ export function Wordmark({ small = false, href = "#/today" }: { small?: boolean;
 
 const NAV = [
   { key: "today", label: "Today" },
-  { key: "future", label: "Future" },
+  { key: "patterns", label: "Patterns" },
 ];
 
 const MORE = [
@@ -23,7 +23,7 @@ const MORE = [
   { key: "safety", label: "Support" },
 ];
 
-type Active = "today" | "future" | "history" | "calendar" | "settings" | "plans" | "safety" | null;
+type Active = "today" | "patterns" | "history" | "calendar" | "settings" | "plans" | "safety" | null;
 
 export function Shell({
   active,
@@ -40,7 +40,7 @@ export function Shell({
   const prefix = sample ? "/sample" : "";
   const [menu, setMenu] = useState(false);
   const closeRef = useRef<HTMLButtonElement | null>(null);
-  const moreActive = active !== null && active !== "today" && active !== "future";
+  const moreActive = active !== null && active !== "today" && active !== "patterns";
 
   useEffect(() => {
     if (!menu) return;

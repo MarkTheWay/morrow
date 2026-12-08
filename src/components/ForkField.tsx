@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 
-const DAYS = 364; // 52 weeks, the year the fork shows
+const DOTS = 100;
 const STEP = 2;
 
 function Ticks({ marks, tone }: { marks: boolean[]; tone: "now" | "changed" }) {
@@ -13,17 +13,13 @@ function Ticks({ marks, tone }: { marks: boolean[]; tone: "now" | "changed" }) {
   );
 }
 
-/**
- * Two years laid on top of each other: the last three weeks repeated, and the
- * same year with one habit changed. The divider wipes between them. Drag it,
- * or use the arrow keys.
- */
+/** Compare two percentages on a grid of 100 dots. */
 export function ForkField({
   observed,
   target,
   habitLabel,
 }: {
-  observed: boolean[];
+  observed: number;
   target: number;
   habitLabel: string;
 }) {
@@ -31,11 +27,11 @@ export function ForkField({
   const [dragging, setDragging] = useState(false);
   const field = useRef<HTMLDivElement>(null);
 
-  const current = Array.from({ length: DAYS }, (_, index) => observed[index % observed.length] ?? false);
-  const changed = Array.from(
-    { length: DAYS },
-    (_, index) => Math.floor(((index + 1) * target) / 7) > Math.floor((index * target) / 7),
+  const marks = (rate: number) => Array.from({ length: DOTS }, (_, i) =>
+    Math.floor(((i + 1) * Math.round(rate * DOTS)) / DOTS) > Math.floor((i * Math.round(rate * DOTS)) / DOTS),
   );
+  const current = marks(observed);
+  const changed = marks(target / 7);
 
   function move(clientX: number) {
     const node = field.current;
@@ -107,11 +103,11 @@ export function ForkField({
         className="fork-field__handle"
         style={{ left: `${position}%` }}
         role="slider"
-        aria-label={`Compare the two futures for ${habitLabel}`}
+        aria-label={`Compare recorded and target rates for ${habitLabel}`}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(position)}
-        aria-valuetext={`${Math.round(position)} percent of the year shown as written`}
+        aria-valuetext={`${Math.round(position)} percent of the chart showing the recorded rate`}
         onKeyDown={onKeyDown}
       >
         <span className="fork-field__grip" aria-hidden="true">
@@ -120,8 +116,7 @@ export function ForkField({
         </span>
       </button>
       <p className="sr-only">
-        Left of the divider: the last three weeks repeated across a year. Right of the divider: the same year with{" "}
-        {habitLabel} changed. Use the arrow keys to move the divider.
+        The left shows the recorded rate for {habitLabel}. The right shows your target. Use the arrow keys to move the divider.
       </p>
     </div>
   );

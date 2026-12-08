@@ -92,14 +92,15 @@ describe("buildScenarios", () => {
     expect(cards[0].experiment).toBe("");
   });
 
-  it("does not invent a card for a habit outside the reviewed list", () => {
+  it("offers smoking replacements from the recorded habit", () => {
     const cards = buildScenarios([habit("smoking", "Smoked a cigarette", "bad")]);
-    expect(cards).toEqual([]);
+    expect(cards[0].experiment).toContain("fruit");
   });
 
   it("does not apply a good habit's card to a bad habit with the same words", () => {
     const cards = buildScenarios([habit("morning_walk", "Morning walk", "bad")]);
-    expect(cards).toEqual([]);
+    expect(cards[0].title).toBe("Morning walk");
+    expect(cards[0].possibility).toBe("");
   });
 
   it("keeps the habit's own evidence next to the possibility", () => {
