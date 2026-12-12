@@ -124,7 +124,7 @@ Return JSON only, with this exact shape:
 {"habits":[{"key":"snake_case_key","label":"Two or three words","polarity":"good","quote":"an exact sentence or phrase from today's entry","domains":["health"],"note":"one short factual line"}]}
 
 Rules:
-- 1 to 20 habits. Name every distinct habit the entry actually contains. Fewer is better than invented, but a real habit must not be left out.
+- Identify 0 to 20 distinct habits explicitly described in today's entry. Never invent a habit to meet a minimum count.
 - quote must be copied character-for-character from today's entry. Never paraphrase, never merge two sentences. Never quote from the recent context.
 - polarity is "good" for a behavior described as constructive or caring, and "bad" for a behavior described as harmful, unwanted, or working against the writer's stated aims. Do not infer moral worth from frequency alone. If context is unclear, choose the least judgmental plausible reading. Judge only the described behavior, never the person.
 - domains is one or two of: health, energy, mind, money, work, relationships, home. Choose where the habit actually lands. Never use a domain as a diagnosis.

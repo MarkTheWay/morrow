@@ -3,12 +3,12 @@
 Milestone: M3 · Type: review · Depends on: T18, T19
 
 ## What to build
-A fresh reviewer checks the test against the plan and checks the whole first version against the brief: privacy, safety, arithmetic, trial, AI-off default, export/delete and the visual system.
+Review the seven-day experiment and check privacy, safety, arithmetic, trial behavior, AI request boundaries, export/delete and the visual system.
 
 ## Done when
 - [ ] Every rule in CLAUDE.md's "Rules every change follows" holds for this milestone's work and for the app as a whole.
 - [ ] (Screens) Every screen in docs/design.md was opened in a real browser at phone and desktop width: nothing overflows, overlaps or is cut off, the text is readable, the next action is clear, and empty, loading and error states show.
-- [ ] The whole-app pass confirms: AI is off on a fresh install; the key is absent from exports; a gap never reads as failure; safety stops the future and shows real resources; the trial starts at sign-up; free features survive expiry; sample data never enters real arithmetic.
+- [ ] On a fresh install, typing sends no journal text. Exports omit credentials. Gaps never count as failures. Safety stops show real resources. The trial starts at sign-up, free features survive expiry and sample data stays isolated.
 - [ ] Try to break the seven-day test: change the device date, edit an entry mid-test, delete the journal mid-test, start a second test.
 - [ ] Every finding is written as a failing test and a new task; the reviewer fixes nothing.
 

@@ -249,6 +249,18 @@ describe("parseHabits", () => {
 });
 
 describe("readWithAi", () => {
+  it("accepts a page with no described habits without retrying", async () => {
+    const fetchImpl = vi.fn(async () => responseWith(JSON.stringify({ habits: [] })));
+    const proposals = await readWithAi({
+      date: "2026-12-03",
+      text: "The sky was grey today.",
+      flagged: false,
+      fetchImpl,
+    });
+    expect(proposals).toEqual([]);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
   it("never sends an entry that stopped at the safety page", async () => {
     const fetchImpl = vi.fn();
     await expect(

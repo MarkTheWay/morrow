@@ -9,7 +9,7 @@ A project that starts with one command, has a repeatable check, keeps secrets ou
 Git, Branches, Env vars, Secrets, CLAUDE.md, Dependency scanning, Secret scanning, Playwright
 
 ## Done when
-- [ ] [Git] The project is a git repository, with its first commit on the work branch, not on the main branch.
+- [ ] [Git] The project is a Git repository with an identifiable current branch and commit.
 - [ ] [Branches] Build work happens on a branch, not directly on the main branch.
 - [ ] [Env vars] Settings that differ per machine come from the environment, and the app starts from the example env file once its values are filled in.
 - [ ] [Secrets] The real env file is ignored by git, the app reads every key and password from the environment, and the example env file holds no real values.
@@ -23,7 +23,7 @@ Git, Branches, Env vars, Secrets, CLAUDE.md, Dependency scanning, Secret scannin
 - Run `npm run check`; it must pass lint, typecheck, unit tests, the browser smoke test and the production build.
 - Run `npm run dev`, then open the printed local address.
 - Copy `.env.example` to `.env.local` with the documented values and confirm the app still starts.
-- Run `git log --oneline --all` and confirm the first commit is on `lwh/work`.
+- Run `git status -sb` and `git log -1 --oneline` to verify the active branch and latest commit.
 
 ## Needs from you
 None

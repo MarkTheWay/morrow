@@ -6,7 +6,7 @@ A milestone is a group of tasks that ends in something you can open and try.
 
 - **M0 · Setup** — the project starts, checks and holds its design values.
 - **M1 · Spine** — a working private journal: write, safety, read habits, confirm, Now, futures, trade preview, calendar, settings, export/delete, trial and sample mode. 12 build tasks, then a review.
-- **M2 · AI reader** — optional, off by default, consent and a separate key, quote-verified proposals with pattern fallback. 2 build tasks, then a review.
+- **M2 · AI reader** — user-initiated reads through a Worker, server-side credentials, verified quotes and an on-device fallback. 2 build tasks, then a review.
 - **M3 · Seven-day test** — start a test from a preview, see its progress and result, and never let it rewrite the arithmetic. 2 build tasks, then a review.
 
 | ID | Title | Milestone | Type | Depends on | Status | Note |
@@ -25,8 +25,8 @@ A milestone is a group of tasks that ends in something you can open and try.
 | T11 | Trial, plans and entitlement | M1 | build | T06, T07 | todo |  |
 | T12 | Sample mode isolation | M1 | build | T01, T06, T08 | todo |  |
 | T13 | Review milestone 1 | M1 | review | T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12 | todo |  |
-| T14 | Optional: AI provider key and spending limit | M2 | you | none | todo | Optional |
-| T15 | AI settings, consent and key storage | M2 | build | T09 | todo |  |
+| T14 | Optional Numes setup and spending controls | M2 | you | none | todo | Optional |
+| T15 | AI settings and connection check | M2 | build | T09 | todo |  |
 | T16 | AI reading pipeline and fallback | M2 | build | T04, T15 | todo |  |
 | T17 | Review milestone 2 | M2 | review | T15, T16 | todo |  |
 | T18 | Seven-day test: start and active card | M3 | build | T07, T11 | todo |  |

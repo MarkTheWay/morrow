@@ -1,13 +1,13 @@
-# T14: Optional: AI provider key and spending limit
+# T14: Optional Numes setup and spending controls
 
 Milestone: M2 · Type: you
 
-## What you need to do
-1. Open your AI provider's dashboard and create an API key for this app.
-2. Check the provider's documentation that it allows requests from a browser origin (CORS). Providers that block browser requests will show a clear error and the on-device reader will still work.
-3. Set a spending limit you are comfortable with in the provider's dashboard. The app caps one read at 6,000 characters but cannot see your bill.
-4. Do not paste the key into chat. Keep it for the app's Settings screen only.
-5. Reply `done` when the key exists and the spending limit is set, or `skip` to leave the AI reader untested with a real provider.
+## Setup
+1. For a live primary-provider check, create a dedicated Numes key and review the account's spending limits. Keep credentials out of chat and source control.
+2. Follow [the deployment guide](../deploy.md). Use `npm run cf:secret` to enter `NUMES_API_KEY` at the Worker secret prompt. For local development use the ignored environment file specified for your dev server.
+3. Keep credentials on the server. Neither the journal UI nor browser storage needs a key.
 
-## What to give back
-Nothing needs to be sent back. The key goes only into Morrow's Settings screen, stored in this browser.
+## How to test
+- Run `npm run check` with mocked provider responses even when a live key is unavailable.
+- For a configured deployment, use **Settings → AI reader → Check the connection**. Inspect the browser request for the fixed probe and absence of credentials or journal text.
+- A successful probe can come from the Cloudflare backup. Verify the primary separately using provider usage metadata before reporting it as tested. Report skipped live checks explicitly.
