@@ -1,4 +1,5 @@
 import { MorrowLogo } from "../components/MorrowLogo";
+import { RoutineDemo } from "../components/RoutinePreview";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { completeOnboarding, useMorrow } from "../state/store";
 import { navigate } from "../lib/route";
@@ -147,7 +148,8 @@ export function Welcome() {
   }, [menuOpen]);
 
   function jump(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
   }
 
   function go(id: string) {
@@ -423,28 +425,22 @@ export function Welcome() {
 
       <section className="vana-hero">
         <h1 className="vana-hero__title">
-          <span>Write a few</span>
-          <span>honest lines</span>
-          <span>see what they</span>
-          <span>add up to.</span>
+          <span>See your</span>
+          <span>habits.</span>
+          <span>Change one</span>
+          <span>at a time.</span>
         </h1>
         <div className="vana-hero__foot">
           <p className="vana-hero__intro">
-            Morrow is the private journal that finds the habits inside your own words and shows you the sentence each
-            one came from.
+            Write about your day. See which habits helped, pick one to change and try a replacement for seven days.
           </p>
-          <span className="vana-hero__scroll">Scroll to read · (01)</span>
+          <button className="routine-jump" type="button" onClick={() => jump("about")}>Try a habit swap ↓</button>
         </div>
       </section>
 
       <SoundToggle />
 
-      <section className="vana-break" id="about">
-        <p>
-          Morrow holds the last three weeks as evidence, not a verdict. A day you did not write is silence, not a
-          zero. A day you wrote but did not mention a habit is also silence. One day is a lens.
-        </p>
-      </section>
+      <RoutineDemo />
 
       <section className="vana-list" id="the-loop">
         <div className="vana-list__stage">
@@ -464,21 +460,16 @@ export function Welcome() {
       <section className="vana-cards">
         <Reveal className="vana-card-grid">
           <article className="vana-card vana-card--one">
-            <span className="vana-card__num">01</span>
-            <h2>Explore with curiosity</h2>
-            <p>Write the day without performing it. Morrow only reads what you choose to put on the page.</p>
+            <h2>Write freely</h2>
+            <p>Start with an ordinary moment. “I walked to work but spent lunch scrolling.”</p>
           </article>
           <article className="vana-card vana-card--two">
-            <span className="vana-card__num">02</span>
-            <h2>Notice without judgement</h2>
-            <p>No diagnosis, no score, no shame. A quote, a sentence, and one quiet correction if it is wrong.</p>
+            <h2>Review the habits</h2>
+            <p>See the words behind each habit. Choose “Not this” to remove a match that feels wrong.</p>
           </article>
           <article className="vana-card vana-card--three">
-            <span className="vana-card__num">03</span>
-            <h2>Spot patterns in your days</h2>
-            <p>
-              Explore seven parts of your life. See how often each habit appeared and read the lines you wrote about it.
-            </p>
+            <h2>Pick a swap</h2>
+            <p>Want a different lunch break? Choose from three ideas or write your own, then try it for a week.</p>
           </article>
         </Reveal>
         <Reveal className="vana-quote">
@@ -591,7 +582,6 @@ export function Welcome() {
         <Reveal className="vana-card-grid vana-card-grid--two">
           {CHANGE.map((item, index) => (
             <article className={`vana-card vana-card--change-${index + 1}`} key={item.word}>
-              <span className="vana-card__num">0{index + 4}</span>
               <h2>{item.word} one habit</h2>
               <p>{item.body}</p>
             </article>

@@ -546,7 +546,7 @@ export function Today({ date }: { date: string }) {
                   beginRead();
                 }
               }}
-              placeholder="Let it out. The day, the mess, the small wins. It does not have to be tidy."
+              placeholder="What did you do today? Try a few details, like “I walked to work and scrolled through lunch.”"
             />
             {voiceOpen ? (
               <VoiceRecorder

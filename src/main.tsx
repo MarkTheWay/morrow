@@ -11,6 +11,7 @@ import "./styles/design.css";
 import "./styles/app.css";
 import "./styles/vana.css";
 import "./styles/app-skin.css";
+import "./styles/routines.css";
 import { App } from "./App";
 
 const root = document.getElementById("root");

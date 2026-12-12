@@ -12,7 +12,7 @@ import { ideaForHabit, UNSAFE_IDEA } from "./ideas";
  * never certain ("will"), and never names a diagnosis, a disease, a weight,
  * a lifespan or a guaranteed result.
  */
-export const SCENARIO_VERSION = "2026-12-07.1";
+export const SCENARIO_VERSION = "2026-12-12.1";
 
 export interface ScenarioDef {
   id: string;
@@ -34,6 +34,15 @@ export const UNSAFE_SCENARIO_COPY =
   /\b(?:doctor|medicine|medication|therapy|therapist|diagnos\w*|detox|withdraw\w*|calorie\w*|weight|diet\w*|dose|prescri\w*|disease\w*|lifespan|mortality|cure[sd]?|treat(?:s|ed|ment)?|guarantee\w*|prevent\w*)\b/i;
 
 export const SCENARIOS: ScenarioDef[] = [
+  {
+    id: "smoking",
+    domain: "health",
+    habits: /\b(?:smoking|smoke|smoked|cigarettes?|vaping|vape|vaped|nicotine|tobacco)\b/i,
+    polarity: "bad",
+    title: "Smoking or vaping",
+    possibility: "When a break regularly includes smoking or vaping, the break itself can become a reminder to reach for it.",
+    limit: "Only you can tell which moments bring the urge back.",
+  },
   {
     id: "movement",
     domain: "health",

@@ -1,0 +1,167 @@
+.vana .vana-card {
+  min-height: clamp(260px, 24vw, 360px);
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid #ffffff60;
+  background: transparent;
+  backdrop-filter: none;
+  padding: 28px 4px;
+  transform: none;
+  justify-content: flex-start;
+}
+.vana .vana-card h2 { max-width: 16ch; margin: 0 0 18px; }
+.vana .vana-card p, .vana .vana-benefits article p, .vana .vana-feature__copy p,
+.vana .vana-faq__item p, .vana .vana-footer__column--wide p {
+  color: #ede8f3;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-align: left;
+}
+.vana .vana-label, .vana .vana-inline-link, .vana .vana-nav__links a { font-size: .8125rem; }
+.vana-hero__intro {
+  width: min(360px, 100%);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  text-transform: none;
+  text-align: left;
+  letter-spacing: -.015em;
+  line-height: 1.45;
+}
+.habit-lane, .routine-details { scroll-margin-top: 94px; }
+.scenario-reflection { margin: 12px 0; color: var(--ink-soft); line-height: 1.5; }
+.routine-jump, .routine-tabs button {
+  min-height: 44px;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  cursor: pointer;
+  font: 500 1rem var(--font-ui);
+  padding: 0;
+}
+.routine-jump:hover, .routine-tabs button:hover { color: #e3ccff; }
+.routine-demo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 7vw, 110px);
+  padding: clamp(80px, 9vw, 150px) max(5vw, (100vw - 1240px) / 2);
+  background: #100e14;
+  color: var(--vana-cream);
+  scroll-margin-top: 64px;
+}
+.routine-story h2 {
+  margin: 0 0 28px;
+  font: 500 clamp(3rem, 5.6vw, 5.25rem)/.96 var(--font-ui);
+  letter-spacing: -.065em;
+}
+.routine-story em {
+  font: italic 400 1.05em/1 var(--font-display);
+  color: #d4adff;
+}
+.routine-tabs { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 32px; }
+.routine-tabs button { color: #c4becb; border-color: transparent; font-size: .95rem; }
+.routine-tabs button[aria-pressed=true] { border-color: #ff8646; color: white; }
+.routine-story span, .routine-option > span {
+  color: #c4becb;
+  font: 400 .8125rem/1.45 var(--font-mono);
+}
+.routine-story p {
+  margin: 6px 0 24px;
+  font: 300 clamp(1.3rem, 2vw, 1.75rem)/1.24 var(--font-display);
+  max-width: 34ch;
+}
+.routine-story .vana-inline-link { margin: 8px 0 0; }
+.routine {
+  min-width: 0;
+  background: #1e1a25;
+  color: #fffcf6;
+  border: 1px solid #403749;
+  padding: clamp(18px, 3vw, 44px);
+  border-radius: 20px;
+  font: 400 1rem/1.5 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+.routine-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.routine-heading strong { color: #dcbdff; font-variant-numeric: tabular-nums; }
+.routine input[type=range] {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: 44px;
+  cursor: pointer;
+  accent-color: #cb9bff;
+}
+.routine .routine-context { color: #c4becb; margin: 0; font-size: .875rem; }
+.routine-option { display: grid; gap: 6px; margin-top: 24px; }
+.routine-option strong { font-weight: 500; line-height: 1.35; }
+.routine-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 5px; }
+.routine-strip span {
+  height: 24px;
+  background: #ff8646;
+  border-radius: 4px;
+}
+.routine-strip .is-swap { background: #cb9bff; border-radius: 30px; }
+.routine .routine-result {
+  padding-top: 18px;
+  margin: 24px 0 0;
+  border-top: 1px solid #514759;
+  font: 400 1em/1.5 var(--font-ui);
+  color: #eee6f6;
+}
+.routine-result strong { color: #dcbdff; }
+.routine-details summary {
+  cursor: pointer;
+  padding: 14px 0;
+  color: #d9b9ff;
+  font-weight: 500;
+  font-size: .94rem;
+}
+.routine-details .routine { padding: 16px; font-size: .94rem; border-radius: 12px; margin-bottom: 8px; }
+.routine-details .routine-strip span { height: 14px; }
+.habit-lane__title { font: 500 1.25rem/1.3 var(--font-ui); text-transform: none; letter-spacing: -.025em; color: #d5acff; }
+.habit-lane--bad .habit-lane__title { color: #ff935b; }
+.habit-lane__count { font-size: .875rem; }
+.habit-row { position: relative; }
+.habit-table .habit-row__name::before { content: none; }
+.habit-table .habit-row__name { text-transform: none; }
+.habit-row__main, .habit-row__body { flex: 1; }
+.habit-row__drop { position: absolute; top: 5px; right: 0; color: #cdc6d3; }
+.habit-row__name { padding-right: 86px; min-height: 26px; overflow-wrap: anywhere; }
+.habit-row.is-dropped { opacity: 1; }
+.habit-row.is-dropped .habit-row__name strong { text-decoration: line-through; }
+.replacement-picker { width: 100%; }
+.replacement-picker legend { margin-bottom: 10px; }
+.replacement-picker > label {
+  margin-bottom: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #49434e;
+  color: var(--vana-cream);
+  font-size: .96rem;
+}
+.replacement-picker > label:hover { border-color: #95899f; }
+.replacement-picker > label:has(:checked) { background: #2c203b; border-color: #bd8dfa; }
+.replacement-picker > label:focus-within { outline: 2px solid white; outline-offset: 2px; }
+.replacement-picker input[type=radio] { accent-color: #ca9dff; }
+.replacement-picker .habit-row__idea-text { color: inherit; font: inherit; line-height: 1.4; margin: 0; }
+.replacement-picker small { color: #d6b8fa; }
+.replacement-picker .btn { width: 100%; min-height: 46px; margin-top: 0; }
+.replacement-picker .routine-heading label { display: block; min-height: 0; padding: 0; }
+@media (max-width: 800px) {
+  .vana .vana-hero { padding-inline: 20px; }
+  .vana .vana-card { min-height: auto; }
+  .vana .sound-toggle { position: absolute; top: calc(100svh - 58px); bottom: auto; left: auto; right: 16px; }
+  .vana .vana-hero__title { font-size: min(14vw, 5.8rem); }
+  .vana .vana-hero__title span:nth-child(4) { font-size: min(13vw, 5.4rem); white-space: nowrap; }
+  .routine-demo { grid-template-columns: minmax(0, 1fr); padding: 64px 20px; gap: 32px; }
+  .routine-tabs { gap: 0 16px; }
+  .routine-story h2 { font-size: clamp(2.6rem, 12vw, 4rem); }
+  .vana-hero__intro { margin-left: 0; }
+}

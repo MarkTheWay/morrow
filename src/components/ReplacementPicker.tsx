@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { useMorrow } from "../state/store";
 import { replacements } from "../lib/replacements";
+import { RoutinePreview } from "./RoutinePreview";
 
 type Props = {
   label: string;
@@ -20,7 +21,7 @@ export function ReplacementPicker({ label, first, action, buttonId, onChoose }: 
   const value = current || custom.trim();
   return (
     <fieldset className="replacement-picker">
-      <legend>What could you try instead of {label}?</legend>
+      <legend>Choose a replacement</legend>
       {choices.map(({ text, familiar }) => (
         <label key={text}>
           <input type="radio" name={name} checked={current === text} onChange={() => select(text)} />
@@ -37,7 +38,13 @@ export function ReplacementPicker({ label, first, action, buttonId, onChoose }: 
         <input className="input" aria-label={"My replacement for " + label} maxLength={80}
           placeholder="What would you like to do?" value={custom} onChange={e => setCustom(e.target.value)} />
       )}
-      <button className="btn btn--secondary btn--sm" id={buttonId} type="button"
+      {value && (
+        <details className="routine-details">
+          <summary>Compare both routines</summary>
+          <RoutinePreview habit={label} replacement={value} />
+        </details>
+      )}
+      <button className="btn btn--primary btn--sm" id={buttonId} type="button"
         aria-label={action + ": " + label} disabled={!value} onClick={() => onChoose(value)}>
         {action}
       </button>

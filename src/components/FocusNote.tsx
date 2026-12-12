@@ -1,4 +1,5 @@
 import { Week } from "../components/Reflections";
+import { RoutinePreview } from "./RoutinePreview";
 import { formatLongDate } from "../lib/dates";
 import type { FocusEvidence } from "../lib/focus";
 import type { Focus } from "../lib/types";
@@ -66,7 +67,7 @@ export function FocusNote({
       </p>
       <Week focus={focus} finish={onRelease} />
       <p className="focus-note__from">
-        A small experiment for that time. Change it or let it go whenever you want.
+        How did it feel to try something different at the same time of day?
       </p>
       <p className="focus-note__evidence">{evidenceLine(focus, evidence)}</p>
       {todayUnsaved ? (
@@ -74,10 +75,10 @@ export function FocusNote({
           The reading on this page is not saved yet. Save it to count today.
         </p>
       ) : null}
-      <p className="focus-note__fine">
-        Check-ins count toward your week. The habit summary uses saved readings. A day without a reading is silence, not a quiet day. A reading can miss a habit. One
-        experiment at a time. Choosing another replaces this one. This note is your choice, not advice or a promise.
-      </p>
+      <details className="routine-details">
+        <summary>Compare both routines</summary>
+        <RoutinePreview habit={focus.label} replacement={focus.replacement} />
+      </details>
       {futureHref ? (
         <a className="focus-note__link" href={futureHref}>
           View patterns

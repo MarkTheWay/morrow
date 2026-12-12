@@ -202,20 +202,22 @@ export function Aurora({
       if (document.hidden) {
         running = false;
         cancelAnimationFrame(frame);
-      } else if (!reduce) {
+      } else {
         running = true;
         frame = requestAnimationFrame(draw);
       }
     }
 
+    // Resizing clears the canvas. Static backgrounds need one fresh frame.
+    const onResize = reduce ? draw : resize;
     draw();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       running = false;
       cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibility);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);

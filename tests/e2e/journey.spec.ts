@@ -298,13 +298,18 @@ test("a smoking break gets a selectable replacement", async ({ page }) => {
   await expect(page.locator(".habit-row__idea-text")).toHaveCount(3);
   await expect(page.locator(".habit-row__idea-text").first()).toContainText("fruit after your meal");
   await page.getByRole("radio", { name: /favorite song/i }).check();
-  await page.getByRole("button", { name: "Work on this: Smoking", exact: true }).click();
+  await page.getByText("Compare both routines", { exact: true }).click();
+  const preview = page.getByRole("region", { name: "Compare two routines" });
+  await expect(preview).toContainText("Listen to a favorite song");
+  await preview.getByRole("slider").press("End");
+  await expect(preview).toContainText("28 chances");
+  await page.getByRole("button", { name: "Try for 7 days: Smoking", exact: true }).click();
   await page.getByRole("button", { name: /save this reading/i }).click();
   await page.reload();
   await expect(page.locator(".focus-note__title")).toContainText("favorite song");
   await page.getByRole("button", { name: "Let it go: Smoking" }).first().click();
   await page.getByRole("radio", { name: "Write my own" }).check();
-  const save = page.getByRole("button", { name: "Work on this: Smoking" });
+  const save = page.getByRole("button", { name: "Try for 7 days: Smoking" });
   await expect(save).toBeDisabled();
   await page.getByLabel("My replacement for Smoking").fill("Play guitar");
   await save.click();
@@ -323,7 +328,7 @@ test("one experiment becomes a note, survives a reload and can be let go", async
   await page.getByLabel(/today's entry/i).fill("I scrolled until midnight. I walked at lunch.");
   await page.getByRole("button", { name: /read the day/i }).click();
 
-  const work = page.getByRole("button", { name: "Work on this: Scrolling", exact: true });
+  const work = page.getByRole("button", { name: "Try for 7 days: Scrolling", exact: true });
   await expect(work).toBeVisible();
   await work.click();
 
@@ -360,7 +365,7 @@ test("one experiment becomes a note, survives a reload and can be let go", async
 
   await goto(page, "/#/today");
   await expect(page.locator(".focus-note")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Work on this: Scrolling", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Try for 7 days: Scrolling", exact: true })).toBeVisible();
 });
 
 test("the experiment note fits a phone", async ({ page }) => {
@@ -375,7 +380,7 @@ test("the experiment note fits a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByLabel(/today's entry/i).fill("I scrolled until midnight. I walked at lunch.");
   await page.getByRole("button", { name: /read the day/i }).click();
-  await page.getByRole("button", { name: "Work on this: Scrolling", exact: true }).click();
+  await page.getByRole("button", { name: "Try for 7 days: Scrolling", exact: true }).click();
 
   await expect(page.locator(".focus-note")).toBeVisible();
   const overflow = await page.evaluate(
@@ -392,7 +397,15 @@ test("the experiment note fits a phone", async ({ page }) => {
 test("a phone is not an afterthought", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await goto(page, "/#/welcome");
-  await expect(page.getByRole("heading", { name: /write a few/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /see your habits/i })).toBeVisible();
+  await page.getByRole("button", { name: /try a habit swap/i }).click();
+  const example = page.getByRole("region", { name: "Compare two routines" });
+  await expect(example).toContainText("Eat a piece of fruit");
+  await page.getByRole("button", { name: "Scrolling", exact: true }).click();
+  await expect(example).toContainText("Read a few pages");
+  await example.getByRole("slider").press("Home");
+  await expect(example).toContainText("4 chances");
+  await expect(example).toContainText("24 days with the old one");
   const welcomeOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );

@@ -43,9 +43,9 @@ function Lane({
   return (
     <div className={`habit-lane habit-lane--${tone}`}>
       <div className="habit-lane__head">
-        <h3 className="habit-lane__title">{label}</h3>
+        <h3 className="habit-lane__title">{label} habits</h3>
         <span className="habit-lane__count mono faint">
-          {live} of {items.length}
+          {live === items.length ? live : `${live} kept`}
         </span>
       </div>
       {items.length ? (
@@ -67,7 +67,7 @@ function Lane({
                       ) : null}
                     </div>
                     <HabitQuote proposal={proposal} />
-                    {proposal.polarity === "bad" && idea ? (
+                    {!isDropped && proposal.polarity === "bad" && idea ? (
                       <>
                         {(isFocus || !canChoose) && <p className="habit-row__idea">
                           <span className="habit-row__idea-label">
@@ -93,7 +93,7 @@ function Lane({
                             </button>
                           ) : (
                             <ReplacementPicker first={idea} label={proposal.label}
-                              buttonId={`habit-work-${proposal.id}`} action={focus ? "Replace experiment" : "Work on this"}
+                              buttonId={`habit-work-${proposal.id}`} action={focus ? "Replace experiment" : "Try for 7 days"}
                               onChoose={replacement => onWork?.({ ...proposal, replacement })} />
                           )
                         ) : null}
@@ -117,7 +117,7 @@ function Lane({
           })}
         </ul>
       ) : (
-        <p className="habit-lane__empty">Nothing in this lane.</p>
+        <p className="habit-lane__empty">{tone === "good" ? "No good habits spotted in this entry." : "No habits to change in this entry."}</p>
       )}
       {note && items.length ? <p className="habit-lane__note">{note}</p> : null}
     </div>
@@ -168,8 +168,8 @@ export function HabitTable({
         onRelease={onRelease}
         note={
           proposals.some((proposal) => proposal.polarity === "bad" && proposal.replacement)
-            ? "Pick an alternative or write your own. You can try one experiment at a time."
-            : "No fitting experiment here. Morrow will not force one."
+            ? "You can try one experiment at a time."
+            : "No matching replacement for this entry."
         }
       />
     </section>

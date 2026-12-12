@@ -1903,13 +1903,6 @@ p {
   transform: translateY(26px);
 }
 
-.vana-card__num {
-  color: rgba(255, 252, 246, 0.9);
-  font-size: 1.2rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-}
-
 .vana-card h2 {
   max-width: 11ch;
   margin: auto 0 22px;

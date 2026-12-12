@@ -114,6 +114,9 @@ function DomainDetail({
                 <p className="scenario-card__evidence mono faint">
                   {scenario.label} appears on {scenario.happenedDays} of {scenario.readingDays} reading days.
                 </p>
+                {scenario.polarity === "good" && scenario.possibility && (
+                  <p className="scenario-reflection">{scenario.possibility}</p>
+                )}
                 {scenario.experiment ? (
                   <div className="scenario-card__choice">
                     {focus?.habit === scenario.habit ? (
@@ -128,7 +131,6 @@ function DomainDetail({
                         buttonId={`scenario-try-${scenario.id}`} action={focus ? "Replace experiment" : "Try this"}
                         onChoose={experiment => onTry({ ...scenario, experiment })} />
                     )}
-                    <span className="scenario-card__optional">Optional. Not advice.</span>
                   </div>
                 ) : null}
               </article>
