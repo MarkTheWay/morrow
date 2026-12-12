@@ -1,4 +1,4 @@
-import { Component, useEffect, type ErrorInfo, type ReactNode } from "react";
+import { Component, Fragment, useEffect, type ErrorInfo, type ReactNode } from "react";
 import { navigate, useRoute } from "./lib/route";
 import { logEvent } from "./lib/log";
 import { todayKey } from "./lib/dates";
@@ -188,7 +188,8 @@ function Screen() {
           <span>{storageError}</span>
         </div>
       ) : null}
-      {screen}
+      {/* Direct hash changes can keep the same editor mounted across journals. */}
+      <Fragment key={route.sample ? "sample" : "personal"}>{screen}</Fragment>
     </>
   );
 }

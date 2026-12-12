@@ -103,6 +103,28 @@ async function beginJournal(page: import("@playwright/test").Page) {
   await dismissGuide(page);
 }
 
+test("a new journal stays empty after exploring the sample", async ({ page }) => {
+  await goto(page, "/#/sample/patterns");
+  await expect(page.locator(".domain-node")).toHaveCount(7);
+  await beginJournal(page);
+  await expect(page.getByLabel(/today's entry/i)).toHaveValue("");
+  await page.evaluate(() => { location.hash = "/sample/today"; });
+  await expect(page.locator(".habit-row").first()).toBeVisible();
+  await page.evaluate(() => { location.hash = "/today"; });
+  await expect(page.getByLabel(/today's entry/i)).toHaveValue("");
+  await expect(page.locator(".habit-row")).toHaveCount(0);
+  await goto(page, "/#/patterns");
+  await expect(page.getByRole("heading", { name: "No entries yet." })).toBeVisible();
+  await expect(page.locator(".domain-node, .domain-detail, .scenario-card")).toHaveCount(0);
+  await page.getByRole("link", { name: "Write my first entry" }).click();
+  await expect(page.getByLabel(/today's entry/i)).toHaveValue("");
+  const counts = await page.evaluate(() => {
+    const journal = JSON.parse(localStorage.getItem("morrow.v1")!);
+    return [journal.entries.length, journal.observations.length];
+  });
+  expect(counts).toEqual([0, 0]);
+});
+
 test("the walkthrough explains the loop and can be replayed", async ({ page }) => {
   await startJournal(page);
   const guide = page.locator(".guide");

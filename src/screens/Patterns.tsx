@@ -127,7 +127,8 @@ function DomainDetail({
                           aria-label={`Let it go: ${scenario.label}`}>Let it go</button>
                       </>
                     ) : (
-                      <ReplacementPicker first={scenario.experiment} label={scenario.label}
+                      <ReplacementPicker habit={scenario.habit} label={scenario.label}
+                        quote={scenario.observations[0].quote} match={scenario.observations[0].match}
                         buttonId={`scenario-try-${scenario.id}`} action={focus ? "Replace experiment" : "Try this"}
                         onChoose={experiment => onTry({ ...scenario, experiment })} />
                     )}
@@ -186,6 +187,35 @@ export function Patterns() {
   const selectedId = chosen ?? domains.find((domain) => domain.habits.length > 0)?.id ?? domains[0].id;
   const active = domains.find((domain) => domain.id === selectedId) ?? domains[0];
   const readingDays = evidence.readingDays;
+
+  if (!readingDays && !focus && !data.safety.futurePaused) {
+    const hasEntries = data.entries.some((entry) => entry.text.trim());
+    return (
+      <Shell active="patterns" crumbs="Patterns">
+        <div className="page future-page">
+          <header className="future-head">
+            <div>
+              <span className="eyebrow">Patterns</span>
+              <h1 className="page-title" id="future-title" tabIndex={-1}>
+                {hasEntries ? "No recent readings." : "No entries yet."}
+              </h1>
+              <p className="lede">
+                {hasEntries
+                  ? "Patterns uses readings saved in the last three weeks. Your earlier entries are still in History."
+                  : "Write a few lines about your day. Save your first reading to see the habits you mentioned here."}
+              </p>
+            </div>
+          </header>
+          <div className="cluster">
+            <a className="btn btn--primary" href={`${base}/today`}>
+              {hasEntries ? "Open today" : "Write my first entry"}
+            </a>
+            {hasEntries ? <a className="link" href={`${base}/history`}>History</a> : null}
+          </div>
+        </div>
+      </Shell>
+    );
+  }
 
   function letGo() {
     const label = focus?.label ?? "this experiment";

@@ -188,7 +188,7 @@ export function buildScenarios(habits: HabitEvidence[]): ScenarioView[] {
     if (!habit.observations.length) continue;
     const matched = SCENARIOS.filter((def) => matches(def, habit));
     if (!matched.length && habit.polarity === "bad" && habit.domains.length) {
-      const experiment = ideaForHabit(habit.habit, habit.label, habit.observations[0].quote);
+      const experiment = ideaForHabit(habit.habit, habit.label, habit.observations[0].quote, habit.observations[0].match);
       if (experiment) out.push({
         id: `habit|${habit.habit}`, domain: habit.domains[0], title: habit.label,
         possibility: "", limit: "", polarity: habit.polarity, habit: habit.habit,
@@ -215,7 +215,7 @@ export function buildScenarios(habits: HabitEvidence[]): ScenarioView[] {
         observations: habit.observations,
         experiment:
           habit.polarity === "bad" && !UNSAFE_IDEA.test(habit.label)
-            ? ideaForHabit(habit.habit, habit.label, habit.observations[0]?.quote ?? "")
+            ? ideaForHabit(habit.habit, habit.label, habit.observations[0].quote, habit.observations[0].match)
             : "",
       });
     }

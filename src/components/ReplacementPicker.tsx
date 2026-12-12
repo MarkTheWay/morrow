@@ -5,18 +5,24 @@ import { RoutinePreview } from "./RoutinePreview";
 
 type Props = {
   label: string;
-  first: string;
+  habit: string;
+  quote: string;
+  match: string;
   action: string;
   buttonId: string;
   onChoose: (value: string) => void;
 };
 
-export function ReplacementPicker({ label, first, action, buttonId, onChoose }: Props) {
+export function ReplacementPicker({ label, habit, quote, match, action, buttonId, onChoose }: Props) {
   const { data } = useMorrow();
   const name = useId();
-  const choices = useMemo(() => replacements(first, data.observations), [first, data.observations]);
+  const choices = useMemo(
+    () => replacements({ habit, label, quote, match }, data.observations),
+    [habit, label, quote, match, data.observations],
+  );
   const [selected, select] = useState<string | null>(null);
   const [custom, setCustom] = useState("");
+  if (!choices.length) return null;
   const current = selected === "" || choices.some(item => item.text === selected) ? selected : choices[0].text;
   const value = current || custom.trim();
   return (

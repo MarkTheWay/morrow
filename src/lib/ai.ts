@@ -133,6 +133,7 @@ Rules:
 - note is one short factual line describing only the behavior in the quote. No advice, consequences, prediction, diagnosis, or numbers the entry does not contain.
 - Times and durations are part of the habit. "Gaming from 8 p.m. to 2 a.m." is one habit; keep the time inside the quote exactly as written and do not do arithmetic on it.
 - Keep separate habits separate. Working late and gaming late are two habits even on the same night. Do not fold one into another.
+- If the same behavior occurs in distinct routines, such as scrolling after waking and scrolling at bedtime, use distinct keys and quote each occurrence with its own time cue. Avoid quoting unrelated activities in the same sentence.
 - Ordinary routines count: meals, sleep, screens, chores, commutes, money spent, time with people. A habit does not have to be dramatic to be named.
 - Never infer consequences, health effects, future outcomes, a better habit, a unit, a plan or advice from the entry. The app builds the count from the label and may offer a separate, optional idea for the same time.
 - If there is no habit in the entry, return {"habits":[]}.

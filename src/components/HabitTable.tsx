@@ -92,7 +92,8 @@ function Lane({
                               Let it go
                             </button>
                           ) : (
-                            <ReplacementPicker first={idea} label={proposal.label}
+                            <ReplacementPicker habit={proposal.habit} label={proposal.label}
+                              quote={proposal.quote} match={proposal.match}
                               buttonId={`habit-work-${proposal.id}`} action={focus ? "Replace experiment" : "Try for 7 days"}
                               onChoose={replacement => onWork?.({ ...proposal, replacement })} />
                           )
