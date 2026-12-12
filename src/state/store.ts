@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { loadData, loadDraft, resetAll, saveData, storageSnapshot } from "../lib/storage";
+import { KEYS, loadData, loadDraft, resetAll, saveData, storageSnapshot } from "../lib/storage";
 import type {
   AppData,
   Draft,
@@ -88,7 +88,8 @@ function persist(data: AppData): StoreSnapshot {
 
 function sealAt(date: string, by: SealSource, now: string): string {
   if (by === "midnight") {
-    const local = new Date(`${date}T23:59:59`);
+    const local = new Date(`${date}T00:00:00`);
+    local.setDate(local.getDate() + 1);
     return Number.isNaN(local.getTime()) ? now : local.toISOString();
   }
   return now;
@@ -106,7 +107,15 @@ export function initStore(): void {
   sealPastEntries();
   if (typeof window !== "undefined") {
     window.addEventListener("storage", (event) => {
-      if (event.key === "morrow.v1" && event.newValue && event.newValue !== lastWritten) {
+      if (event.key === KEYS.data && event.newValue && event.newValue !== lastWritten) {
+        // A stale tab must never offer to overwrite a day another tab just locked.
+        const latest = loadData();
+        if (latest.kind === "ok" && latest.data.entries.some(entry =>
+          entry.sealedAt && !snapshot.data.entries.some(local => local.date === entry.date && local.sealedAt)
+        )) {
+          reloadFromStorage();
+          return;
+        }
         setSnapshot({ ...snapshot, conflict: true });
       }
     });
@@ -224,6 +233,7 @@ export function setCountry(country: AppData["safety"]["country"]): void {
 }
 
 export function saveEntry(input: { date: string; text: string }): void {
+  if (input.date !== todayKey()) return;
   const now = new Date().toISOString();
   mutate((data) => {
     const existing = data.entries.find((e) => e.date === input.date);
@@ -288,69 +298,14 @@ function observationsFromProposals(input: {
     sample: input.sample,
   }));
 }
-
-/**
- * Saves the reading without closing the page. The page stays editable until
- * midnight; the clock is the only thing that makes a day permanent.
- */
-export function saveReading(input: {
-  date: string;
-  text: string;
-  proposals: Proposal[];
-}): void {
-  const now = new Date().toISOString();
-  mutate((data) => {
-    const existing = data.entries.find((e) => e.date === input.date);
-    if (existing?.sealedAt) return data;
-    const changed = existing ? existing.text !== input.text : false;
-    const entry: Entry = existing
-      ? {
-          ...existing,
-          text: input.text,
-          updatedAt: now,
-          revision: changed ? existing.revision + 1 : existing.revision,
-          savedAt: now,
-        }
-      : {
-          id: input.date,
-          date: input.date,
-          text: input.text,
-          createdAt: now,
-          updatedAt: now,
-          revision: 1,
-          safetyTier: "none",
-          safetySaved: false,
-          savedAt: now,
-          sealedAt: null,
-          sealedBy: null,
-          sample: false,
-        };
-    const observations = observationsFromProposals({
-      date: input.date,
-      entryId: entry.id,
-      revision: entry.revision,
-      proposals: input.proposals,
-      now,
-      sample: entry.sample,
-    });
-    return {
-      ...data,
-      entries: existing ? data.entries.map((e) => (e.id === entry.id ? entry : e)) : [...data.entries, entry],
-      observations: [...data.observations.filter((o) => o.entryId !== entry.id), ...observations],
-    };
-  });
-}
-
-/**
- * Seals the day immediately. This is the safety stop's path; the ordinary
- * day is sealed by the clock at midnight.
- */
+/** Submission stores the final reading and locks the page in one write. */
 export function sealDay(input: {
   date: string;
   text: string;
   proposals: Proposal[];
   by: SealSource;
 }): void {
+  if (input.date !== todayKey() || !input.text.trim()) return;
   const now = new Date().toISOString();
   mutate((data) => {
     const existing = data.entries.find((e) => e.date === input.date);
@@ -361,7 +316,7 @@ export function sealDay(input: {
           text: input.text,
           updatedAt: now,
           revision: existing.text !== input.text ? existing.revision + 1 : existing.revision,
-          savedAt: existing.savedAt ?? now,
+          savedAt: now,
           sealedAt: sealAt(input.date, input.by, now),
           sealedBy: input.by,
         }
@@ -414,10 +369,9 @@ export function sealPastEntries(today = todayKey()): void {
 
   const draft = loadDraft();
   const yesterday = addDays(today, -1);
-  const openPast = snapshot.data.entries.filter((entry) => entry.date < today && !entry.sealedAt);
-  const hasEntryForDraft = snapshot.data.entries.some((entry) => entry.date === yesterday);
-  const draftForNewDay =
-    draft && draft.date === yesterday && draft.text.trim() && !hasEntryForDraft ? draft : null;
+  const openPast = snapshot.data.entries.filter(entry => entry.date < today && !entry.sealedAt);
+  const draftForNewDay = draft && draft.date < today && draft.text.trim() &&
+    !snapshot.data.entries.some(entry => entry.date === draft.date) ? draft : null;
   if (openPast.length === 0 && !draftForNewDay) return;
 
   const now = new Date().toISOString();
@@ -457,7 +411,9 @@ export function sealPastEntries(today = todayKey()): void {
 
     return { ...data, entries };
   });
-  if (snapshot.ready) setSnapshot({ ...snapshot, closedAtMidnight: yesterday });
+  if (snapshot.ready && (openPast.some(entry => entry.date === yesterday) || draftForNewDay?.date === yesterday)) {
+    setSnapshot({ ...snapshot, closedAtMidnight: yesterday });
+  }
   logEvent("info", "day.sealed.midnight");
 }
 
@@ -468,6 +424,7 @@ export function dismissMidnightNotice(): void {
 
 /** Safety first: the day closes without a reading and the future pauses. */
 export function saveWithoutAnalysis(input: { date: string; text: string; tier: Entry["safetyTier"] }): void {
+  if (input.date !== todayKey()) return;
   const now = new Date().toISOString();
   mutate((data) => {
     const existing = data.entries.find((e) => e.date === input.date);
@@ -569,6 +526,8 @@ export function deleteEverything(): void {
 
 export function recordMood(mood: import("../lib/types").Mood | null) {
   mutate(data => {
+    const date = todayKey();
+    if (data.entries.some(entry => entry.date === date && entry.sealedAt)) return data;
     const moods = { ...data.moods };
     if (mood) moods[todayKey()] = mood;
     else delete moods[todayKey()];

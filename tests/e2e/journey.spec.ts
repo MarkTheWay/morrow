@@ -125,6 +125,23 @@ test("a new journal stays empty after exploring the sample", async ({ page }) =>
   expect(counts).toEqual([0, 0]);
 });
 
+test.describe("local midnight", () => {
+  test.use({ timezoneId: "Asia/Beirut" });
+  test("locks an unfinished page and opens a blank day", async ({ page }) => {
+    await page.clock.install({ time: new Date("2026-12-12T21:58:00Z") });
+    await beginJournal(page);
+    await expect(page.locator(".today-head time")).toHaveAttribute("datetime", "2026-12-12");
+    await page.getByLabel(/today's entry/i).fill("My last words before midnight.");
+    await page.clock.fastForward(121000);
+    await expect(page.locator(".today-head time")).toHaveAttribute("datetime", "2026-12-13");
+    await expect(page.getByLabel(/today's entry/i)).toHaveValue("");
+    await goto(page, "/#/today/2026-12-12");
+    await expect(page.locator(".closed-day")).toContainText("My last words before midnight.");
+    await expect(page.locator(".closed-day")).toContainText("Closed at midnight");
+    await expect(page.locator("main textarea")).toHaveCount(0);
+  });
+});
+
 test("the walkthrough explains the loop and can be replayed", async ({ page }) => {
   await startJournal(page);
   const guide = page.locator(".guide");
@@ -206,17 +223,20 @@ test("the daily loop: write, read, save, patterns, history, calendar, export, su
   await page.getByRole("button", { name: "Undo Morning walk", exact: true }).click();
   await expect(page.locator(".habit-row.is-dropped")).toHaveCount(0);
 
-  await expect(page.getByText(/saving marks the reading/i)).toBeVisible();
-  await page.getByRole("button", { name: /save this reading/i }).click();
-  await expect(page.locator(".today-save.is-complete")).toContainText(/reading saved at/i);
-  await expect(page).toHaveURL(/#\/today$/);
+  await expect(page.getByText(/submitting locks your words/i)).toBeVisible();
   await expect(page.locator(".bracket")).toContainText("Morning walk");
   await expect(page.locator(".bracket__caption")).toContainText(/3 good and no bad/i);
-
-  await page.getByRole("button", { name: /edit the page/i }).click();
-  await expect(page.getByLabel(/today's entry/i)).toHaveValue(ENTRY);
-  await page.getByRole("button", { name: /read the day/i }).click();
-  await expect(page.getByRole("button", { name: /save this reading/i })).toBeVisible();
+  const otherTab = await page.context().newPage();
+  await goto(otherTab, "/#/today");
+  await expect(otherTab.getByLabel(/today's entry/i)).toBeVisible();
+  await page.getByRole("button", { name: /submit and lock/i }).click();
+  await expect(otherTab.locator(".closed-day")).toContainText(ENTRY);
+  await expect(otherTab.locator("textarea")).toHaveCount(0);
+  await otherTab.close();
+  await expect(page.locator(".closed-day")).toContainText(ENTRY);
+  await page.reload();
+  await expect(page.locator(".closed-day")).toContainText(ENTRY);
+  await expect(page.locator("main textarea, main input, main select, .sent-page__edit")).toHaveCount(0);
 
   await goto(page, "/#/patterns");
   await expect(page.getByRole("heading", { name: "Patterns in your days.", exact: true })).toBeVisible();
@@ -241,7 +261,7 @@ test("the daily loop: write, read, save, patterns, history, calendar, export, su
   await page.getByRole("link", { name: /open the full day/i }).click();
   await expect(page).toHaveURL(/#\/today\/\d{4}-\d{2}-\d{2}$/);
   await expect(page.getByText(ENTRY)).toBeVisible();
-  await expect(page.getByText(/reading saved at/i)).toBeVisible();
+  await expect(page.getByText(/submitted at/i)).toBeVisible();
 
   const realJournal = await page.evaluate(() => localStorage.getItem("morrow.v1"));
   await goto(page, "/#/sample/patterns");
@@ -309,7 +329,7 @@ test("the on-device fallback carries the loop when the AI route fails", async ({
   await expect(page.locator(".habit-row")).toHaveCount(3);
   await expect(page.getByText(/on-device fallback read this page/i)).toBeVisible();
   await expect(page.getByRole("button", { name: /try the ai reader again/i })).toBeVisible();
-  await expect(page.getByRole("button", { name: /save this reading/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: /submit and lock/i })).toBeVisible();
 });
 
 test("a smoking break gets a selectable replacement", async ({ page }) => {
@@ -326,15 +346,15 @@ test("a smoking break gets a selectable replacement", async ({ page }) => {
   await preview.getByRole("slider").press("End");
   await expect(preview).toContainText("28 chances");
   await page.getByRole("button", { name: "Try for 7 days: Smoking", exact: true }).click();
-  await page.getByRole("button", { name: /save this reading/i }).click();
-  await page.reload();
-  await expect(page.locator(".focus-note__title")).toContainText("favorite song");
   await page.getByRole("button", { name: "Let it go: Smoking" }).first().click();
   await page.getByRole("radio", { name: "Write my own" }).check();
   const save = page.getByRole("button", { name: "Try for 7 days: Smoking" });
   await expect(save).toBeDisabled();
   await page.getByLabel("My replacement for Smoking").fill("Play guitar");
   await save.click();
+  await expect(page.locator(".focus-note__title")).toContainText("Play guitar");
+  await page.getByRole("button", { name: /submit and lock/i }).click();
+  await goto(page, "/#/patterns");
   await expect(page.locator(".focus-note__title")).toContainText("Play guitar");
 });
 
@@ -368,13 +388,10 @@ test("one experiment becomes a note, survives a reload and can be let go", async
   await expect(rowRelease).toBeFocused();
   await expect(page.getByRole("status").first()).toContainText(/Scrolling is now your experiment/i);
 
-  await page.getByRole("button", { name: /save this reading/i }).click();
-  await expect(note.locator(".focus-note__pending")).toHaveCount(0);
-  await expect(note.locator(".focus-note__evidence")).toContainText(/named Scrolling on the only reading day/i);
-
+  await page.getByRole("button", { name: /submit and lock/i }).click();
+  await expect(page.locator(".closed-day")).toBeVisible();
   await page.reload();
-  await page.waitForSelector('body[data-morrow-ready="true"]', { timeout: 8000 });
-  await expect(page.locator(".focus-note__title")).toContainText("Put the phone aside and read a page of a book");
+  await expect(page.locator(".closed-day")).toBeVisible();
 
   await goto(page, "/#/patterns");
   await expect(page.locator(".focus-note__evidence")).toContainText(/named Scrolling on the only reading day/i);
@@ -387,7 +404,8 @@ test("one experiment becomes a note, survives a reload and can be let go", async
 
   await goto(page, "/#/today");
   await expect(page.locator(".focus-note")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Try for 7 days: Scrolling", exact: true })).toBeVisible();
+  await expect(page.locator(".closed-day")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Try for 7 days: Scrolling", exact: true })).toHaveCount(0);
 });
 
 test("the experiment note fits a phone", async ({ page }) => {

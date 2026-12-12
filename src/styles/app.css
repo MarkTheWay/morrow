@@ -413,6 +413,7 @@
 }
 
 .closed-day {
+  margin-top: 24px;
   display: grid;
   gap: 18px;
   padding: 30px 32px;

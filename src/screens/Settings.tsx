@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { accountEmail, accountId, signOut } from "../lib/account";
 import { Shell } from "../components/Shell";
 import { Banner } from "../components/common";
 import { getEntitlement } from "../lib/entitlement";
@@ -22,6 +23,7 @@ function scrollTo(id: string) {
 }
 
 export function Settings() {
+  const [logoutFailed, setLogoutFailed] = useState(false);
   const { data } = useMorrow();
   const sample = isSampleRoute();
   const access = getEntitlement(data);
@@ -145,6 +147,13 @@ export function Settings() {
           </p>
         </div>
 
+        {accountId && !sample && (
+          <Banner tone="quiet" title={<span style={{ overflowWrap: "anywhere" }}>{accountEmail || "Signed in"}</span>}
+            actions={<button className="btn btn--secondary" onClick={() => void signOut().catch(() => setLogoutFailed(true))}>Sign out</button>}>
+            Signing out keeps your entries in this browser. Deleting journal data leaves your sign-in account active.
+            {logoutFailed && <span role="alert"> Sign-out failed. Please try again.</span>}
+          </Banner>
+        )}
         {sample ? (
           <Banner tone="quiet" title="Sample days.">
             Changes here are temporary and never touch your journal, trial or exports.
@@ -328,7 +337,7 @@ export function Settings() {
                 <div className="banner__content">
                   <span className="banner__title">Stored unencrypted in this browser.</span>
                   <span className="banner__body">
-                    No account and no analytics. Morrow&apos;s server sees your words only when you press Read the day,
+                    No analytics. Morrow&apos;s server sees your words only when you press Read the day,
                     and sees your audio only when you record a voice note. Anyone with access to this device or its
                     browser extensions may be able to read your journal. Use a device passcode and a browser profile you
                     trust.
@@ -368,7 +377,7 @@ export function Settings() {
               <div className="setting-row">
                 <div className="setting-row__copy">
                   <strong>Delete everything</strong>
-                  <span>Removes every Morrow key from this browser. Browser backups may still exist.</span>
+                  <span>Removes this journal and its drafts from this browser. Browser backups may still exist.</span>
                 </div>
                 <div className="setting-row__control">
                   <input

@@ -3,10 +3,12 @@ import type { AppData, Draft, Entry, Focus, Observation, Polarity } from "./type
 import { addDays, isDateKey } from "./dates";
 import { normalizeDomains, unitForLabel } from "./domains";
 
+import { journalKey } from "./account";
+
 export const KEYS = {
-  data: "morrow.v1",
-  draft: "morrow.draft.v1",
-  sample: "morrow.sample.v1",
+  get data() { return journalKey("morrow.v1"); },
+  get draft() { return journalKey("morrow.draft.v1"); },
+  get sample() { return journalKey("morrow.sample.v1"); },
 } as const;
 
 export type LoadResult =
@@ -34,7 +36,7 @@ function normalizeEntry(raw: Loose): Entry | null {
   const savedAt =
     typeof raw.savedAt === "string" && !Number.isNaN(new Date(raw.savedAt).getTime())
       ? raw.savedAt
-      : sealedAt;
+      : raw.savedAt === null ? null : sealedAt;
   return {
     id: text(raw.id, date),
     date,
@@ -267,11 +269,7 @@ export function saveSample(data: AppData): void {
 
 export function resetAll(): void {
   try {
-    const keys: string[] = [];
-    for (let i = 0; i < localStorage.length; i += 1) {
-      const key = localStorage.key(i);
-      if (key && key.startsWith("morrow.")) keys.push(key);
-    }
+    const keys = [...Object.values(KEYS), journalKey("morrow.guide.v1")];
     for (const key of keys) localStorage.removeItem(key);
   } catch {
     // The screen still resets in memory; a blocked storage is reported separately.

@@ -10,12 +10,12 @@ Morrow is a local-first web app. The journal lives in the browser, not in an acc
 
 - **Write freely.** One page per local day, opened by a rotating prompt. Vent, list, or tell the story.
 - **Read the day.** The AI separates described behaviour into Good and Bad habits. Every habit keeps the sentence that produced it. A misread can be dropped with **Not this** and restored with **Undo**.
-- **Save without closing.** Saving marks the reading; the page stays editable until midnight.
+- **One dated page per day.** Review the reading before submitting. Submission locks the page immediately. Unfinished pages lock at local midnight.
 - **Explore Patterns.** A seven-part radar (Health, Energy, Mind, Money, Work, Relationships, Home) built from saved reading days.
 - **Trace a pattern.** Open an area to see the habits you recorded, how many reading days included each one and the sentences behind them. You can compare a recorded rate with a weekly target you choose.
 - **Choose an optional experiment.** A Bad habit can offer one small experiment from a fixed safe list. It becomes the person's chosen note and can be released at any time.
 - **Review the record.** History tells the last three weeks as a story. Calendar shows gaps as silence, not failure.
-- **Keep control.** JSON and Markdown export, typed-confirmation delete, no analytics, no account, no sync.
+- **Keep control.** JSON and Markdown export, typed-confirmation delete, no analytics or journal sync.
 - **Get support.** A versioned on-device safety list stops the AI reading for high-risk entries and shows real crisis resources.
 - **Take the walkthrough.** A first-run, keyboard-first tour explains the real screens and can be replayed from More.
 
@@ -78,7 +78,7 @@ The test deployment is served at `https://morrow.sevendaystudio.workers.dev`.
 ## Privacy and boundaries
 
 - The journal is stored unencrypted in the browser. The app says so plainly.
-- No account, no analytics, no cloud sync.
+- [Configure account sign-in](docs/accounts.md) for Google, Apple and Microsoft. Journal data stays local.
 - When **Read the day** runs, the Worker receives today's page, up to 14 earlier pages capped at about 6,000 characters, and the known habit names. Safety-flagged pages are excluded.
 - A voice note sends its audio once to become text. The audio is not stored or logged, and the transcript is reviewed before it lands.
 - The provider key lives in the Worker secret store, never in the browser or an export.

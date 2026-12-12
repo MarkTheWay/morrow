@@ -2,9 +2,12 @@ import { Component, Fragment, useEffect, type ErrorInfo, type ReactNode } from "
 import { navigate, useRoute } from "./lib/route";
 import { logEvent } from "./lib/log";
 import { todayKey } from "./lib/dates";
+import { useToday } from "./lib/useToday";
 import { downloadFile } from "./lib/export";
 import { useTheme } from "./lib/theme";
-import { deleteEverything, dismissConflict, initStore, reloadFromStorage, useMorrow } from "./state/store";
+import { deleteEverything, dismissConflict, reloadFromStorage, useMorrow } from "./state/store";
+import { accountId, accountsEnabled } from "./lib/account";
+import { Login } from "./screens/Login";
 import { Welcome } from "./screens/Welcome";
 import { Today } from "./screens/Today";
 import { Patterns } from "./screens/Patterns";
@@ -102,6 +105,7 @@ function NotFound() {
 
 function Screen() {
   const route = useRoute();
+  const today = useToday();
   const { unknownRaw, conflict, storageError, data } = useMorrow();
   useTheme();
 
@@ -133,19 +137,22 @@ function Screen() {
     document.title = names[route.segments[0] ?? ""] ?? "Morrow";
   }, [route.segments]);
 
+  if (accountsEnabled && !accountId && !route.sample && first && first !== "welcome" && first !== "safety") {
+    return <Login />;
+  }
   if (unknownRaw) return <Recovery raw={unknownRaw} />;
 
   let screen: ReactNode;
   if (!first) {
-    screen = route.sample ? <History /> : hasJournal ? <Today date={todayKey()} /> : <Welcome />;
+    screen = route.sample ? <History /> : hasJournal ? <Today key={today} date={today} /> : <Welcome />;
   } else if (first === "welcome") {
     screen = <Welcome />;
   } else if (first === "today") {
-    screen = <Today date={second ?? todayKey()} />;
+    screen = <Today key={second ?? today} date={second ?? today} />;
   } else if (first === "patterns" || first === "future") {
     screen = <Patterns />;
   } else if (first === "reading") {
-    screen = <Today key={second ?? todayKey()} date={second ?? todayKey()} />;
+    screen = <Today key={second ?? today} date={second ?? today} />;
   } else if (first === "receipt") {
     screen = <Receipt date={second ?? todayKey()} />;
   } else if (first === "history") {
@@ -203,5 +210,3 @@ export function App() {
     </ErrorBoundary>
   );
 }
-
-if (typeof window !== "undefined") initStore();

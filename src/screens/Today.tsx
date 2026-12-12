@@ -8,7 +8,7 @@ import { HabitTable } from "../components/HabitTable";
 import { Icon } from "../components/Icon";
 import { VoiceRecorder } from "../components/VoiceRecorder";
 import { clearDraft, loadDraft, saveDraft } from "../lib/storage";
-import { formatLongDate } from "../lib/dates";
+import { formatLongDate, todayKey } from "../lib/dates";
 import { promptFor } from "../lib/prompts";
 import { isSampleRoute, navigate } from "../lib/route";
 import { dayNumber, useToday } from "../lib/useToday";
@@ -19,7 +19,7 @@ import { readLocally } from "../lib/reader";
 import { checkSafety } from "../lib/safety";
 import { joinTranscript } from "../lib/transcribe";
 import { logEvent } from "../lib/log";
-import { dismissMidnightNotice, releaseFocus, saveEntry, saveReading, setFocus, useMorrow } from "../state/store";
+import { dismissMidnightNotice, releaseFocus, saveEntry, sealDay, setFocus, useMorrow } from "../state/store";
 import type { Entry, Observation, Proposal } from "../lib/types";
 
 type Phase = "write" | "reading" | "ready";
@@ -72,14 +72,14 @@ function ClosedDay({
   return (
     <div className="page">
       <header className="day-head">
-        <span className="eyebrow">{formatLongDate(date)} · closed</span>
+        <span className="eyebrow"><time dateTime={date}>{formatLongDate(date)}</time> · closed</span>
         <h1 className="page-title">{isToday ? "This page is closed." : "A closed day."}</h1>
         <p className="lede">
           {entry.safetySaved
             ? "You saved this page without analysis. The words are here, and support is one tap away."
             : entry.sealedBy === "midnight"
               ? "Midnight closed this page. It keeps the words and the reading it had."
-              : "The clock closed this page. It keeps the words and the reading it had."}{" "}
+              : isToday ? "You submitted this page. Your next page opens at local midnight." : "You submitted this page."}{" "}
           A closed page cannot be edited.
         </p>
       </header>
@@ -88,7 +88,7 @@ function ClosedDay({
         {mood && <p className="eyebrow">Mood · {mood}</p>}
         <p className="closed-day__text">{entry.text}</p>
         <p className="closed-day__meta mono">
-          {entry.sealedBy === "midnight" ? "Closed at midnight" : `Closed at ${clockTime(entry.sealedAt)}`} ·{" "}
+          {entry.sealedBy === "midnight" ? "Closed at midnight" : `Submitted at ${clockTime(entry.sealedAt)}`} ·{" "}
           {observations.length} habit{observations.length === 1 ? "" : "s"}
         </p>
       </article>
@@ -115,7 +115,7 @@ function ClosedDay({
           ))}
         </section>
       ) : (
-        <Banner tone="quiet" title="The day closed without a reading.">
+        <Banner tone="quiet" title={entry.savedAt && !entry.safetySaved ? "No habits recorded." : "The day closed without a reading."}>
           The writing is still a written day. A day without a reading is silence in the history, not a zero.
         </Banner>
       )}
@@ -199,7 +199,7 @@ export function Today({ date }: { date: string }) {
 
   // The draft is the crash-safe copy; the journal is written on a short delay.
   useEffect(() => {
-    if (sample || !isToday || sealed) return;
+    if (sample || !isToday || sealed || date !== todayKey()) return;
     saveDraft({ date, text, updatedAt: new Date().toISOString() });
     if (!text.trim() && !entry && draft?.date === date) clearDraft();
   }, [sample, text, date, isToday, sealed, entry, draft?.date]);
@@ -230,7 +230,7 @@ export function Today({ date }: { date: string }) {
 
   function beginRead() {
     const value = text.trim();
-    if (!value || phase === "reading") return;
+    if (!value || phase === "reading" || date !== todayKey()) return;
     const check = checkSafety(text);
     saveEntry({ date, text });
     lastSaved.current = text;
@@ -398,9 +398,7 @@ export function Today({ date }: { date: string }) {
     runId.current += 1;
     setAiFailed(false);
     const kept = offered.filter((proposal) => !dropped.has(proposal.id));
-    saveReading({ date, text, proposals: kept });
-    setReadingSaved(true);
-    setPhase("ready");
+    sealDay({ date, text, proposals: kept, by: "you" });
   }
 
   if (sealed && entry) {
@@ -456,7 +454,6 @@ export function Today({ date }: { date: string }) {
   const day = dayNumber(data.profile.onboardingCompletedAt, today);
   const count = words(text);
   const kept = offered.filter((proposal) => !dropped.has(proposal.id));
-  const complete = readingSaved && phase === "ready";
   const readingStale =
     readingSaved && savedAt !== null && (entry?.updatedAt ?? "") > savedAt;
   const readerLabel =
@@ -478,14 +475,13 @@ export function Today({ date }: { date: string }) {
         </p>
         <header className="day-head today-head">
           <span className="eyebrow">
-            {formatLongDate(today)} · Day {day}
+            <time dateTime={date}>{formatLongDate(date)}</time> · Day {day}
           </span>
           <h1 className="page-title" id="today-title" tabIndex={-1}>
             {promptFor(today)}
           </h1>
           <p className="lede">
-            This is your space to vent, tell the story, or name the small things that mattered. Morrow separates the habits
-            it notices into Good and Bad, shows the words behind each one, and lets you decide what fits.
+            Review the habits before submitting. Your page locks when you submit or at midnight in your time zone.
           </p>
         </header>
 
@@ -591,7 +587,7 @@ export function Today({ date }: { date: string }) {
         ) : (
           <article className="sent-page" aria-label="The page you sent">
             <div className="sent-page__head">
-              <span className="eyebrow">Today&apos;s page</span>
+              <time className="eyebrow" dateTime={date}>{formatLongDate(date)}</time>
               <button className="link link--quiet sent-page__edit" type="button" onClick={editPage}>
                 Edit
               </button>
@@ -705,44 +701,21 @@ export function Today({ date }: { date: string }) {
               </p>
             ) : null}
 
-            <div className={`today-save${complete ? " is-complete" : ""}`}>
-              {complete ? (
-                <>
-                  <div className="today-save__copy">
-                    <strong>Reading saved at {clockTime(savedAt)}.</strong>
-                    <span>
-                      This page stays open until midnight. You can edit the words and read it again, and the last saved
-                      reading is replaced.
-                    </span>
-                  </div>
-                  <div className="cluster today-save__actions">
-                    <a className="btn btn--primary" href={`${base}/patterns`}>
-                      View patterns
-                    </a>
-                    <button className="btn btn--secondary" type="button" onClick={editPage}>
-                      Edit the page
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="today-save__copy">
-                    <strong>Save this reading.</strong>
-                    <span>
-                      Saving marks the reading. The page stays open, and you can change it until midnight. The clock is
-                      the only thing that closes a day.
-                    </span>
-                  </div>
-                  <div className="cluster today-save__actions">
-                    <button className="btn btn--primary" type="button" onClick={save} disabled={!text.trim()}>
-                      {proposals.length ? "Save this reading" : "Save the day without habits"}
-                    </button>
-                    <button className="btn btn--ghost" type="button" onClick={editPage}>
-                      Keep writing
-                    </button>
-                  </div>
-                </>
-              )}
+            <div className="today-save">
+              <div className="today-save__copy">
+                <strong>Ready to close today&apos;s page?</strong>
+                <span>
+                  Submitting locks your words, mood and reading. Otherwise this page locks at local midnight.
+                </span>
+              </div>
+              <div className="cluster today-save__actions">
+                <button className="btn btn--primary" type="button" onClick={save} disabled={!text.trim()}>
+                  Submit and lock
+                </button>
+                <button className="btn btn--ghost" type="button" onClick={editPage}>
+                  Keep writing
+                </button>
+              </div>
             </div>
 
             {kept.length ? <Bracket proposals={kept} /> : null}

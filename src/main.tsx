@@ -13,12 +13,22 @@ import "./styles/vana.css";
 import "./styles/app-skin.css";
 import "./styles/routines.css";
 import { App } from "./App";
+import { accountId, accountsEnabled, initializeAccount } from "./lib/account";
+import { initStore } from "./state/store";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Morrow could not find its root element.");
 
-createRoot(root).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+const app = createRoot(root);
+if (accountsEnabled) app.render(<main className="page" role="status">Checking your account…</main>);
+initializeAccount().then(() => {
+  if (!accountsEnabled || accountId) initStore();
+  app.render(<StrictMode><App /></StrictMode>);
+}).catch(() => {
+  app.render(
+    <main className="page">
+      <p role="alert">We couldn’t verify your account. Your local journal hasn’t changed.</p>
+      <button className="btn btn--primary" onClick={() => location.reload()}>Try again</button>
+    </main>,
+  );
+});

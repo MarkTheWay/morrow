@@ -36,7 +36,7 @@ export function buildMarkdownExport(data: AppData): string {
       lines.push(`_Sealed ${entry.sealedBy === "midnight" ? "at midnight" : "by you"}._`, "");
     } else if (entry.savedAt) {
       const saved = new Date(entry.savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      lines.push(`_Reading saved at ${saved}; the page stayed open until midnight._`, "");
+      lines.push(`_Reading saved at ${saved}._`, "");
     }
     const observations = data.observations.filter((o) => o.entryId === entry.id && !o.sample);
     if (observations.length) {

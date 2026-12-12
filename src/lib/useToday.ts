@@ -23,16 +23,20 @@ export function useToday(): string {
 
     function schedule() {
       const now = new Date();
-      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
       timer = window.setTimeout(() => {
         refresh();
         schedule();
-      }, Math.max(1000, midnight.getTime() - now.getTime()));
+      }, Math.max(1, midnight.getTime() - now.getTime()));
     }
 
     schedule();
     const onVisible = () => {
-      if (document.visibilityState === "visible") refresh();
+      if (document.visibilityState === "visible") {
+        window.clearTimeout(timer);
+        refresh();
+        schedule();
+      }
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => {

@@ -2,6 +2,7 @@
  * The first-run walkthrough. It is a short, fixed script: no model writes it,
  * it never reads journal text, and it can be skipped or replayed.
  */
+import { journalKey } from "./account";
 export const GUIDE_KEY = "morrow.guide.v1";
 
 export interface GuideStep {
@@ -21,7 +22,7 @@ export const GUIDE_STEPS: GuideStep[] = [
   {
     id: "welcome",
     title: "This journal is yours.",
-    body: "Morrow keeps the writing in this browser, not in an account. Today is where you write. Patterns shows which habits appear in your saved readings. More holds History, Calendar, Settings and Support.",
+    body: "Morrow keeps the writing in this browser. Entries stay on this device. Today is where you write. Patterns shows which habits appear in your saved readings. More holds History, Calendar, Settings and Support.",
     route: "/today",
     target: ".topbar",
   },
@@ -47,7 +48,7 @@ export const GUIDE_STEPS: GuideStep[] = [
   {
     id: "control",
     title: "You stay in control.",
-    body: "Press Not this on a line that is wrong, and Undo to restore it. Then press Save this reading. Saving marks the reading but leaves the page open until midnight.",
+    body: "Press Not this on a line that is wrong, and Undo to restore it. Submit and lock makes your page read-only. Unfinished pages lock at local midnight.",
     route: "/today",
     target: ".today-save",
     fallbackTarget: ".composer",
@@ -83,7 +84,7 @@ export const GUIDE_STEPS: GuideStep[] = [
 export function hasSeenGuide(): boolean {
   if (typeof localStorage === "undefined") return true;
   try {
-    return localStorage.getItem(GUIDE_KEY) === "seen";
+    return localStorage.getItem(journalKey(GUIDE_KEY)) === "seen";
   } catch {
     return true;
   }
@@ -92,7 +93,7 @@ export function hasSeenGuide(): boolean {
 export function markGuideSeen(): void {
   if (typeof localStorage === "undefined") return;
   try {
-    localStorage.setItem(GUIDE_KEY, "seen");
+    localStorage.setItem(journalKey(GUIDE_KEY), "seen");
   } catch {
     // A private-mode store can refuse the write. The walkthrough can still be
     // opened from More; nothing else depends on this flag.

@@ -13,6 +13,11 @@ import {
 import { appData, entry, observation } from "../helpers";
 
 describe("normalizeData", () => {
+  it("keeps a midnight-locked draft separate from submitted readings on reload", () => {
+    const draft = entry("2026-12-12", "A draft", { savedAt: null, sealedBy: "midnight" });
+    const data = normalizeData({ schemaVersion: 1, entries: [draft] });
+    expect(data?.entries[0].savedAt).toBeNull();
+  });
   it("rejects a format it does not know", () => {
     expect(normalizeData({ schemaVersion: 2, entries: [] })).toBeNull();
     expect(normalizeData(null)).toBeNull();

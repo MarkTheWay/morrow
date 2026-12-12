@@ -1,4 +1,5 @@
 import { MorrowLogo } from "../components/MorrowLogo";
+import { accountId, accountsEnabled } from "../lib/account";
 import { RoutineDemo } from "../components/RoutinePreview";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { completeOnboarding, useMorrow } from "../state/store";
@@ -22,9 +23,9 @@ const LOOP = [
     body: "Morrow's AI reader reads ordinary sentences and draws out the habits already inside them, each one tied to the exact sentence that produced it.",
   },
   {
-    word: "Save",
-    heading: "A reading, not a lock",
-    body: "Saving marks the reading and leaves the page open. You can change the words until midnight, and the last saved reading is the one that counts.",
+    word: "Submit",
+    heading: "One page per day",
+    body: "Review your reading before you submit. Your page locks when you submit or at midnight in your time zone.",
   },
   {
     word: "See",
@@ -64,7 +65,7 @@ const FAQ = [
   {
     question: "Where is my writing stored?",
     answer:
-      "In this browser, under a Morrow key. There is no account, no journal server, no analytics, and no sync. The AI reader sends the page you read through Morrow's server route to the model, but your journal itself stays in this browser. The store is not encrypted at rest, so use a device passcode and a browser profile you trust.",
+      "In this browser, under a Morrow key. Journal entries stay local, with no analytics or cloud sync. The AI reader sends the page you read through Morrow's server route to the model, but your journal itself stays in this browser. The store is not encrypted at rest, so use a device passcode and a browser profile you trust.",
   },
   {
     question: "What does the seven-day trial include?",
@@ -116,7 +117,12 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
 
 export function Welcome() {
   const { data } = useMorrow();
-  const [starting, setStarting] = useState(false);
+  const needsLogin = accountsEnabled && !accountId;
+  const [starting, setStarting] = useState(Boolean(accountId && !data.profile.onboardingCompletedAt));
+  function begin() {
+    if (needsLogin) location.hash = "/login";
+    else setStarting(true);
+  }
   const [name, setName] = useState(data.profile.name);
   const [birthYear, setBirthYear] = useState(data.profile.birthYear ? String(data.profile.birthYear) : "");
   const [consent, setConsent] = useState(false);
@@ -196,7 +202,7 @@ export function Welcome() {
               journal.
             </h1>
             <p className="start-page__lede">
-              No account. No card for seven days. The AI reader is always on; the trial starts when you finish this
+              No card for seven days. The AI reader is always on; the trial starts when you finish this
               sheet, and your journal is stored only in this browser.
             </p>
             <p className="start-page__fine">
@@ -317,8 +323,8 @@ export function Welcome() {
               Open today
             </a>
           ) : (
-            <button className="vana-button" type="button" onClick={() => setStarting(true)}>
-              Begin a journal
+            <button className="vana-button" type="button" onClick={begin}>
+              {needsLogin ? "Sign in" : "Begin a journal"}
             </button>
           )}
           <button
@@ -409,15 +415,15 @@ export function Welcome() {
                   type="button"
                   onClick={() => {
                     setMenuOpen(false);
-                    setStarting(true);
+                    begin();
                   }}
                 >
-                  Begin a journal
+                  {needsLogin ? "Sign in" : "Begin a journal"}
                 </button>
               )}
               <a href="#/sample/today">Read a sample day</a>
               <a href="#/plans">Plans</a>
-              <p>Local-first · no account · no analytics</p>
+              <p>Local-first · no analytics</p>
             </div>
           </div>
         </div>
@@ -571,7 +577,7 @@ export function Welcome() {
               Open the journal
             </a>
           ) : (
-            <button className="vana-download" type="button" onClick={() => setStarting(true)}>
+            <button className="vana-download" type="button" onClick={begin}>
               Open the journal
             </button>
           )}
@@ -634,11 +640,11 @@ export function Welcome() {
                 Continue writing
               </a>
             ) : (
-              <button className="vana-button" type="button" onClick={() => setStarting(true)}>
-                Begin a journal
+            <button className="vana-button" type="button" onClick={begin}>
+              {needsLogin ? "Sign in" : "Begin a journal"}
               </button>
             )}
-            <p>Seven days free · no card · no account</p>
+            <p>Seven days free · no card</p>
           </div>
         </div>
         <div className="vana-footer__bottom">

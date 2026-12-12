@@ -33,9 +33,9 @@ export interface Entry {
   revision: number;
   safetyTier: SafetyTier;
   safetySaved: boolean;
-  /** The last time a reading was saved. The page can still change until midnight. */
+  /** The time a reading was saved. */
   savedAt: string | null;
-  /** Set once, at midnight or by the safety stop. A sealed day can never be edited again. */
+  /** Set once on submission, at midnight or by the safety stop. */
   sealedAt: string | null;
   sealedBy: SealSource | null;
   sample: boolean;
